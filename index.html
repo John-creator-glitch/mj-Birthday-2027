@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#100E20">
+<title>MAHRUKH — A World of Her Own · 9 January 2027</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌙%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="locked">
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="bar" id="bar">
+  <a class="brand" href="#open" aria-label="Back to the opening">Mahrukh</a>
+  <nav aria-label="Chapters">
+    <a href="#greeting">Greeting</a><a href="#beginning">Beginning</a><a href="#chats">Diary</a><a href="#y2023">Years</a><a href="#gallery">Photographs</a><a href="#films">Screening Room</a><a href="#surprises">Surprises</a><a href="#letter">Letter</a>
+  </nav>
+  <button class="music" id="music" aria-pressed="false" aria-label="Music"><i></i><i></i><i></i><span>Music off</span></button>
+</header>
+
+<main>
+<section id="open">
+  <div class="mark">
+    <h1 id="title" aria-label="Mahrukh">Mahrukh</h1>
+    <p class="sub" id="sub">A World of Her Own · 9 January 2027</p>
+  </div>
+  <div class="cta" id="cta">
+    <div class="env" id="env" aria-hidden="true">
+      <div class="back"></div>
+      <div class="card"><span>For Mahrukh</span></div>
+      <div class="pocket"></div>
+      <div class="flap"></div>
+      <div class="wax"></div>
+    </div>
+    <button class="btn primary" id="openBtn" type="button">Open Your Little World</button>
+    <button class="btn quiet" id="skipBtn" type="button">Skip the opening</button>
+    <p class="fine">Nothing plays until you turn the music on.</p>
+  </div>
+</section>
+
+<section id="greeting" class="sec ch-greet"></section>
+<section id="beginning" class="sec ch2022"></section>
+<section id="chats" class="sec"></section>
+<nav id="rail" aria-label="Years"></nav>
+<div id="years">
+  <section id="y2023" class="ch-y c23"></section>
+  <section id="y2024" class="ch-y c24"></section>
+  <section id="y2025" class="ch-y c25"></section>
+  <section id="y2026" class="ch-y c26"></section>
+</div>
+<section id="gallery" class="sec"></section>
+<section id="films" class="sec"></section>
+<section id="surprises" class="sec"></section>
+<section id="appreciation" class="sec"></section>
+<section id="letter" class="sec"></section>
+<section id="end"></section>
+</main>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photograph viewer" hidden>
+  <button class="lb-x" aria-label="Close">×</button>
+  <button class="lb-p" aria-label="Previous photograph">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-n" aria-label="Next photograph">›</button>
+  <div class="lb-c"></div>
+</div>
+<div id="veil" aria-hidden="true"></div>
+<div id="lockGate" role="dialog" aria-modal="true" aria-label="Private archive check" hidden>
+  <div class="lock-box">
+    <p class="lock-k">Private Archive</p>
+    <h2 id="lockQ"></h2>
+    <input id="lockIn" type="text" autocomplete="off" placeholder="Your answer">
+    <p id="lockErr" aria-live="polite"></p>
+    <button class="btn primary" id="lockBtn" type="button">Unlock</button>
+  </div>
+</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/content.js?v=8"></script>
+<script src="js/diary.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
