@@ -15,6 +15,7 @@
     "cd-reveal": ["Welcome to the Celestial Kingdom."],
     "cd-host2": ["Main Nadab hoon, aur aaj main tumhara host hoon.", "Is kingdom ki ek Queen hai. Aur wo bas aane hi wali hain."],
     "cd-queen": ["Presenting the Queen of the Celestial Kingdom…", "Mahrukh."],
+    "cd-majesty": ["Her Majesty, Queen Mahrukh."],
     "cd-tour": ["Ye tumhari kingdom hai, Mahrukh.", "Udhar Garden of Memories hai, jahan hamari yaadein rakhi hain.", "Is taraf cinema, aur aage tumhare liye ek gift box. Chalo, pehle garden chalte hain."],
     "cd-gift": ["Yahan tumhare liye ek gift box hai. Iske andar ek cake hai."],
     "cd-candle-intro": ["Sab log tawajjoh dein, please. Ab Mahrukh candles bujhane wali hain. Chaliye, sab mil kar celebrate karte hain!"],
@@ -108,43 +109,62 @@
   let curVoice = null;
   function stopVoice() {
     if (curVoice) { try { curVoice.pause(); } catch (e) {} curVoice = null; }
-    if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} }
     if (music && !S.muted) musicVol(.32);
   }
-  function pickVoice(preferHindi) {
-    if (!window.speechSynthesis) return null;
-    const vs = window.speechSynthesis.getVoices() || [];
-    if (preferHindi) {
-      return vs.find(v => /hi-IN|ur-PK/i.test(v.lang)) || vs.find(v => /en-IN|en-GB|en-US/i.test(v.lang)) || vs[0] || null;
-    }
-    return vs.find(v => /Natural|Neural|Google UK English Male|Daniel|Rishi|en-IN/i.test(v.name)) || vs.find(v => /en-GB|en-IN|en-US/i.test(v.lang)) || vs[0] || null;
-  }
-  function speakLine(key, idx, text, fallbackMs) {
+  function speakClip(key, lines, fallbackMs) {
     if (S.muted) return wait(fallbackMs);
-    // Play real recorded or cloned voice MP3s when placed in assets/voice/<key>-<i>.mp3 with CFG.recordedVoice = true
     if (typeof CFG !== "undefined" && CFG.recordedVoice && typeof key === "string") {
-      return new Promise((res) => {
-        const a = new Audio(`assets/voice/${key}-${idx}.mp3`);
+      return new Promise((res, rej) => {
+        const a = new Audio(`assets/voice/${key}.mp3`);
+        a.preload = "auto";
         curVoice = a;
         musicVol(.09);
         let done = false;
-        const fin = () => { if (done) return; done = true; curVoice = null; if (!S.muted) musicVol(.32); res(); };
+        let capTimer = null;
+        const fin = () => {
+          if (done) return;
+          done = true;
+          if (capTimer) clearTimeout(capTimer);
+          if (curVoice === a) curVoice = null;
+          if (!S.muted) musicVol(.32);
+          res();
+        };
+        // Register cancellation hook so Skip/Replay stops audio immediately
+        const p = { tok: S.tok, sub: S.sub, res: () => {}, rej: (e) => { try { a.pause(); } catch (_) {} fin(); rej(e); } };
+        S.pend.push(p);
+
+        const scheduleCaptions = () => {
+          if (lines.length <= 1 || !isFinite(a.duration) || a.duration <= 0) return;
+          const totalChars = lines.reduce((s, l) => s + l.length, 0) || 1;
+          let idx = 0;
+          const next = () => {
+            if (done || idx >= lines.length - 1) return;
+            const frac = lines[idx].length / totalChars;
+            capTimer = setTimeout(() => {
+              if (done) return;
+              idx++;
+              caption("Nadab", lines[idx]);
+              next();
+            }, Math.max(600, frac * a.duration * 1000));
+          };
+          next();
+        };
+
+        a.addEventListener("loadedmetadata", scheduleCaptions, { once: true });
         a.onended = fin;
-        a.onerror = () => { curVoice = null; fin(); };
+        a.onerror = () => { fin(); };
         a.play().catch(fin);
       });
     }
-    // Robotic browser speechSynthesis disabled so background music + captions stay cinematic
     return wait(fallbackMs);
   }
   async function say(key, o = {}) {
     const lines = Array.isArray(key) ? key : line(key); const who = o.who || "n"; const C = who === "n" ? nad : mah; const poses = (POSES && POSES[key]) || [];
-    for (let i = 0; i < lines.length; i++) {
-      const pa = o.anim || POSEMAP[poses[i] || "idle"] || "talk"; C.anim = pa === "idle" ? "talk" : pa; C.talk = true;
-      caption(who === "n" ? "Nadab" : "Mahrukh", lines[i]);
-      await speakLine(key, i, lines[i], clamp(lines[i].length * 56, 2400, 5800));
-    }
-    await wait(700);
+    const pa = o.anim || POSEMAP[poses[0] || "idle"] || "talk";
+    C.anim = pa === "idle" ? "talk" : pa; C.talk = true;
+    caption(who === "n" ? "Nadab" : "Mahrukh", lines[0]);
+    const totalMs = lines.reduce((s, l) => s + clamp(l.length * 56, 2400, 5800), 0);
+    await speakClip(key, lines, totalMs);
     C.talk = false; if (!o.keep) C.anim = "idle"; capOff();
   }
   /* ---------- music ---------- */
@@ -202,13 +222,12 @@
     place(nad, -1.9, 0, 3.9, .35, "present");
     mah.root.p = [0, .6, -12]; mah.root.r = [0, 0, 0]; mah.yawT = 0; mah.anim = "idle"; mah.root.vis = false;
     setCam([0, 1.6, 10.5], [0, 2.4, -2]);
-    A.door && (A.door.em = 1.6); await wait(450); caption("Nadab", "Presenting the Queen of the Celestial Kingdom…"); nad.talk = true; nad.anim = "present"; await wait(2800);
-    caption("Nadab", "Mahrukh."); await wait(1400); nad.talk = false;
+    A.door && (A.door.em = 1.6); await wait(450); await say("cd-queen", { anim: "present", keep: true });
     mah.root.vis = true; sparks(0, .8, -12, 24, { r: 1, h: 1 });
     const cp = fly([{ e: [0, 2.0, 10], t: [0, 2.2, 0] }, { e: [0, 2.8, 12], t: [0, 1.4, 3.6] }, { e: [0, 3.0, 12.6], t: [0, 1.2, 3.9] }], 5200);
     await walkPath(mah, [[0, -3.5], [0, -1.8], [0, .4], [1.9, 3.9]], 3, gyHome); capOff();
     mah.yawT = -.35; nad.yawT = .35; mah.anim = "curtsy"; confetti(0, 5, 4, 84); sparks(1.9, 1.3, 3.9, 30); await Promise.all([cp, wait(1800)]);
-    mah.anim = "wave"; nad.anim = "celebrate"; nad.talk = true; caption("Nadab", "Her Majesty, Queen Mahrukh."); await wait(2600); nad.talk = false; nad.anim = "idle"; mah.anim = "idle"; capOff(); A.door && (A.door.em = .9);
+    mah.anim = "wave"; await say("cd-majesty", { anim: "celebrate" }); A.door && (A.door.em = .9);
   } });
   sc.push({ name: "The Kingdom Tour", async run() {
     place(nad, -1.9, 0, 3.9, .35); place(mah, 1.9, 0, 3.9, -.35); setCam([0, 3.0, 12.6], [0, 1.2, 3.9]);

@@ -17,7 +17,7 @@ const CFG = {
   // Set to true after you record your own voice (studio.html) and put the files in assets/voice/. false = no file lookups, computer voice only.
   // Mahrukh's finale look: "lavender", "blush", or "blue" (her original outfit)
   birthdayOutfit: "lavender",
-  recordedVoice: false,
+  recordedVoice: true,
   // Set to true after you add assets/voice/birthday-wish.mp3 (a free voice note). A "Voice note" tab then appears in the letter scene.
   voiceNote: false,
   // Optional photo inside the surprise box, e.g. "assets/images/more/surprise.jpg". Leave "" for none.
@@ -410,7 +410,7 @@ Object.assign(POSES, { "bridge-timeline": ["point"], "bridge-museum": ["point"],
 
 /* ---- V10: birthday greeting, wish, invitation, new bridges (Nadab must approve wording) ---- */
 Object.assign(NARR, {
-  "p-start": ["Assalam o alaikum, Mahrukh.", "Janamdin bahut bahut mubarak ho!", "Aaj ka din sirf tumhara hai."],
+  "p-start": ["Welcome, Mahrukh.", "Janamdin bahut bahut mubarak ho!", "Aaj ka din sirf tumhara hai."],
   "bw1": ["Mahrukh, aaj tumhara din hai, aur main chahta hoon ke tum aaj ka din dil se mehsoos karo."],
   "bw2": ["Khuda tumhein hamesha khush rakhe, sehatmand rakhe, aur dil ko sukoon de."],
   "bw3": ["Tum jo bhi karna chahti ho, us par yaqeen rakho. Himmat rakho, aur aage badhti raho."],
@@ -427,7 +427,7 @@ Object.assign(NARR, {
   "bridge-cake": ["Make a wish, Mahrukh."],
 });
 Object.assign(SPEAK, {
-  "p-start": ["अस्सलामु अलैकुम, महरुख़।", "जन्मदिन बहुत बहुत मुबारक हो!", "आज का दिन सिर्फ़ तुम्हारा है।"],
+  "p-start": ["वेलकम, महरुख़।", "जन्मदिन बहुत बहुत मुबारक हो!", "आज का दिन सिर्फ़ तुम्हारा है।"],
   "bw1": ["महरुख़, आज तुम्हारा दिन है, और मैं चाहता हूँ के तुम आज का दिन दिल से महसूस करो।"],
   "bw2": ["ख़ुदा तुम्हें हमेशा ख़ुश रखे, सेहतमंद रखे, और दिल को सुकून दे।"],
   "bw3": ["तुम जो भी करना चाहती हो, उस पर यक़ीन रखो। हिम्मत रखो, और आगे बढ़ती रहो।"],
