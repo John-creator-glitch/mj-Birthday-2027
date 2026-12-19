@@ -119,6 +119,13 @@
     if (music && !S.muted) musicVol(.32);
   }
   const voiceCache = {};
+  const VOICE_PRELOAD = [
+    "p-start", "cd-host2", "cd-queen", "cd-majesty", "cd-tour",
+    "p-invite", "p-hello", "p-hello-after", "p-t0", "p-t3", "p-newyear",
+    "p-chat-01", "p-chat-05", "p-chat-07", "p-fun", "p-a0", "p-a1",
+    "p-gems", "p-film", "cd-gift", "cd-candle-intro", "p-wish",
+    "blown", "cd-hall", "cd-cut", "bw-all", "cd-sky"
+  ];
   function getVoiceAudio(key) {
     if (!voiceCache[key]) {
       const a = new Audio(`assets/voice/${key}.mp3`);
@@ -127,6 +134,21 @@
     }
     return voiceCache[key];
   }
+  function preloadVoices() {
+    if (typeof CFG === "undefined" || !CFG.recordedVoice) return;
+    VOICE_PRELOAD.forEach((k, i) => setTimeout(() => getVoiceAudio(k), i * 120));
+  }
+  let musicFade = null;
+  function fadeMusic(target, ms = 360) {
+    if (!music || S.muted) return;
+    if (musicFade) clearInterval(musicFade);
+    const start = music.volume, t0 = performance.now();
+    musicFade = setInterval(() => {
+      const k = Math.min(1, (performance.now() - t0) / ms);
+      if (music && !S.muted) music.volume = start + (target - start) * k;
+      if (k >= 1) { clearInterval(musicFade); musicFade = null; }
+    }, 24);
+  }
   function speakClip(key, lines, fallbackMs) {
     if (S.muted) return wait(fallbackMs);
     if (typeof CFG !== "undefined" && CFG.recordedVoice && typeof key === "string") {
@@ -134,7 +156,7 @@
         const a = getVoiceAudio(key);
         a.currentTime = 0;
         curVoice = a;
-        musicVol(.08);
+        fadeMusic(.08, 300);
         let done = false;
         let capTimer = null;
         const fin = () => {
@@ -142,7 +164,7 @@
           done = true;
           if (capTimer) clearTimeout(capTimer);
           if (curVoice === a) curVoice = null;
-          if (!S.muted) musicVol(.32);
+          if (!S.muted) fadeMusic(.32, 450);
           res();
         };
         const p = { tok: S.tok, sub: S.sub, res: () => {}, rej: (e) => { try { a.pause(); } catch (_) {} fin(); rej(e); } };
@@ -231,8 +253,11 @@
   sc.push({ name: "The Host Arrives", async run() {
     place(nad, -12, 0, 3.9, Math.PI / 2, "walk"); mah.root.vis = false; setCam([-2, 3.2, 15], [-3, 1.5, 3.9]);
     await walkPath(nad, [[-1.9, 3.9]], 2.1); nad.yawT = .3; sparks(-1.9, 1.2, 3.9, 14);
-    await say("p-start", { keep: true }); await say("cd-host2", { anim: "present" });
-    await flyTo([0, 3.0, 12.4], [0, 1.3, 3.9], 4500);
+    await say("p-start", { keep: true });
+    await Promise.all([
+      say("cd-host2", { anim: "present" }),
+      flyTo([0, 3.0, 12.4], [0, 1.3, 3.9], 6200),
+    ]);
   } });
   sc.push({ name: "Mahrukh's Grand Entrance", async run() {
     place(nad, -1.9, 0, 3.9, .35, "present");
@@ -250,7 +275,12 @@
     const path = [
       { e: [-9, 7, 16], t: [-20, 4, 2] }, { e: [-22, 3.5, 10], t: [-34, -1, -8] }, { e: [-22, 13, -16], t: [-4, 6, -10] },
       { e: [8, 15, 14], t: [26, 2, -14] }, { e: [38, 5, -2], t: [30, 2, -16] }, { e: [40, 7, 26], t: [26, -4, 30] }, { e: [18, 14, 38], t: [0, 4, 0] }, { e: [-26, 9, 22], t: [-34, -1, -8] }];
-    chip("The Kingdom Tour"); await say("cd-tour", { anim: "present" }); await fly(path, 10000); await wait(600);
+    chip("The Kingdom Tour");
+    await Promise.all([
+      say("cd-tour", { anim: "present" }),
+      fly(path, 13800),
+    ]);
+    await wait(400);
   } });
   /* --- garden --- */
   const frameOf = (id) => WORLD.frames.find((f) => f.def.id === id);
@@ -556,6 +586,7 @@
     if (!S.started) {
       S.started = true;
       startMusic();
+      preloadVoices();
     }
     await flash(700);
     go(0);
