@@ -153,6 +153,12 @@ body {
 }
 
 /* Ensure lightboxes & lock gate sit above #memoryWorld and #worldNav */
+.ov {
+  z-index: 95;
+}
+#cinemaVideo {
+  object-fit: cover;
+}
 #lb,
 #lockGate {
   z-index: 120;

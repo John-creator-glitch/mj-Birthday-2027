@@ -121,7 +121,7 @@
   const voiceCache = {};
   const VOICE_PRELOAD = [
     "p-start", "cd-host2", "cd-queen", "cd-majesty", "cd-tour",
-    "p-invite", "p-hello", "p-hello-after", "p-t0", "p-t1", "p-t2", "p-t3", "p-newyear",
+    "p-invite", "p-hello", "p-hello-after", "p-t0", "p-t1", "p-t2", "p-t3", "p-t4", "p-newyear",
     "p-chat-01", "p-chat-05", "p-chat-07", "p-fun", "p-fun2", "p-fun3", "p-more1", "p-a0", "p-a1",
     "p-gems", "p-film", "cd-gift", "p-letter", "cd-candle-intro", "p-wish",
     "blown", "cd-hall", "cd-cut", "bw-all", "cd-sky"
@@ -291,6 +291,7 @@
     { section: "beginning", f: "t1", k: "p-t1" },
     { section: "beginning", f: "t2", k: "p-t2" },
     { section: "beginning", f: "t3", k: "p-t3" },
+    { section: "beginning", f: "t4", k: "p-t4" },
     { section: "beginning", card: "newyear" },
     { section: "conversations", f: "chat-01", k: "p-chat-01" },
     { section: "conversations", f: "chat-05", k: "p-chat-05" },
@@ -390,10 +391,10 @@
     await flyTo([c[0], c[1] + 3.0, c[2] + 11.5], [c[0], c[1] + 1.9, c[2] - 3], 3000);
     await say("p-film", { anim: "present" });
     const video = $("cinemaVideo"), status = $("cinemaStatus");
-    video.pause(); video.currentTime = 0; video.muted = S.muted; status.textContent = "";
-    musicVol(0); ovShow("film"); S.hold++;
+    video.pause(); video.currentTime = 0; video.muted = S.muted; if (!S.muted) video.volume = 1; status.textContent = "";
+    stopVoice(); musicVol(0); ovShow("film"); S.hold++;
     try { await waitBtn("filmdone"); }
-    finally { video.pause(); video.currentTime = 0; S.hold = Math.max(0, S.hold - 1); ovHide("film"); musicVol(.32); }
+    finally { video.pause(); video.currentTime = 0; S.hold = Math.max(0, S.hold - 1); ovHide("film"); if (!S.muted && music) { music.volume = .32; if (music.paused) music.play().catch(() => {}); } }
   } });
   sc.push({ name: "The Birthday Gift", async run() {
     chip("A Cake For Mahrukh"); const g = GF; place(nad, g[0] - 2.6, g[1], g[2] + 1.6, .9); place(mah, g[0] + 2.6, g[1], g[2] + 1.6, -.9); sparks(g[0], g[1] + 1.5, g[2], 40, { r: 5, h: 2 });
@@ -491,15 +492,20 @@
   $("cinemaPlay").onclick = async () => {
     const video = $("cinemaVideo"), status = $("cinemaStatus");
     status.textContent = "";
+    stopVoice(); musicVol(0);
     video.muted = S.muted;
+    if (!S.muted) video.volume = 1;
+    if (video.readyState === 0) video.load();
     try { await video.play(); } catch (error) {
       status.textContent = "The documentary could not start. Please try the player controls.";
       console.error("Cinema documentary playback failed.", error);
     }
   };
   $("cinemaVideo").addEventListener("waiting", () => { $("cinemaStatus").textContent = "Buffering the documentary..."; });
-  $("cinemaVideo").addEventListener("playing", () => { $("cinemaStatus").textContent = ""; });
-  $("cinemaVideo").addEventListener("ended", () => { $("cinemaStatus").textContent = "The screening is complete. Continue when you are ready."; });
+  $("cinemaVideo").addEventListener("play", () => { stopVoice(); if (music && !music.paused) music.pause(); });
+  $("cinemaVideo").addEventListener("playing", () => { $("cinemaStatus").textContent = ""; stopVoice(); if (music && !music.paused) music.pause(); });
+  $("cinemaVideo").addEventListener("pause", () => { if (S.hold === 0 && !S.muted && music && music.paused) music.play().catch(() => {}); });
+  $("cinemaVideo").addEventListener("ended", () => { $("cinemaStatus").textContent = "The screening is complete. Continue when you are ready."; if (S.hold === 0 && !S.muted && music && music.paused) music.play().catch(() => {}); });
   $("cinemaVideo").addEventListener("error", () => {
     $("cinemaStatus").textContent = "The documentary could not load. Please try again.";
     console.error("Cinema documentary failed to load.", $("cinemaVideo").error);
