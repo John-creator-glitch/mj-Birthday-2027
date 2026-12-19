@@ -121,6 +121,7 @@
   }
   function speakLine(key, idx, text, fallbackMs) {
     if (S.muted) return wait(fallbackMs);
+    // Play real recorded or cloned voice MP3s when placed in assets/voice/<key>-<i>.mp3 with CFG.recordedVoice = true
     if (typeof CFG !== "undefined" && CFG.recordedVoice && typeof key === "string") {
       return new Promise((res) => {
         const a = new Audio(`assets/voice/${key}-${idx}.mp3`);
@@ -133,29 +134,7 @@
         a.play().catch(fin);
       });
     }
-    if (window.speechSynthesis) {
-      const hindiLine = typeof SPEAK !== "undefined" && SPEAK[key] && SPEAK[key][idx];
-      const v = pickVoice(!!hindiLine);
-      const utterText = hindiLine && v && /hi-IN|ur-PK/i.test(v.lang) ? hindiLine : text;
-      return new Promise((res) => {
-        let done = false;
-        const fin = () => { if (done) return; done = true; if (!S.muted) musicVol(.32); res(); };
-        try {
-          window.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(utterText);
-          if (v) u.voice = v;
-          u.lang = (v && v.lang) || "en-IN";
-          u.rate = 0.89;
-          u.pitch = 0.92;
-          u.volume = 0.9;
-          u.onstart = () => musicVol(.10);
-          u.onend = fin;
-          u.onerror = fin;
-          window.speechSynthesis.speak(u);
-          setTimeout(fin, Math.max(fallbackMs + 1800, 9000));
-        } catch (e) { fin(); }
-      });
-    }
+    // Robotic browser speechSynthesis disabled so background music + captions stay cinematic
     return wait(fallbackMs);
   }
   async function say(key, o = {}) {
