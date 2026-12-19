@@ -160,8 +160,8 @@ body {
 
 /* Full-screen cinematic premiere opening — covers the entire viewport like a movie theater */
 #premiere {
-  padding: clamp(14px, 2.6vh, 30px) clamp(16px, 3vw, 44px) clamp(18px, 2.8vh, 34px);
-  gap: clamp(10px, 1.8vh, 18px);
+  padding: clamp(10px, 2vh, 22px) clamp(16px, 3vw, 44px) clamp(14px, 2.4vh, 26px);
+  gap: clamp(8px, 1.4vh, 14px);
   grid-template-rows: auto minmax(0, 1fr) auto;
   background:
     radial-gradient(ellipse 85% 65% at 50% 42%, rgba(92, 54, 128, 0.38) 0%, rgba(18, 12, 34, 0.88) 58%, rgba(6, 5, 16, 0.98) 100%),
@@ -232,10 +232,10 @@ body {
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
 }
 #premiereVideo {
-  width: min(1240px, 94vw);
-  max-height: 69vh;
+  width: min(1160px, 92vw);
+  max-height: 61vh;
   aspect-ratio: 16 / 9;
-  object-fit: contain;
+  object-fit: cover;
   border-radius: 16px;
   border: 1px solid rgba(233, 211, 160, 0.62);
   box-shadow:
