@@ -13,8 +13,8 @@
   const CD = {
     "cd-gate": ["Some days deserve their own little universe."],
     "cd-reveal": ["Welcome to the Celestial Kingdom."],
-    "cd-host2": ["Main Nadab hoon, aur aaj main tumhara host hoon.", "Is kingdom ki ek Queen hai. Aur wo bas aane hi wali hain."],
-    "cd-queen": ["Presenting the Queen of the Celestial Kingdom…", "Mahrukh."],
+    "cd-host2": ["Main Nadab hoon, aur aaj main tumhara host hoon.", "Aaj tum is kingdom ki Queen ho, ye kingdom sirf tumhare liye banaya gaya hai."],
+    "cd-queen": ["Presenting the special person, the Queen of the Celestial Kingdom,", "Mahrukh."],
     "cd-majesty": ["Her Majesty, Queen Mahrukh."],
     "cd-tour": ["Ye tumhari kingdom hai, Mahrukh.", "Udhar Garden of Memories hai, jahan hamari yaadein rakhi hain.", "Is taraf cinema, aur aage tumhare liye ek gift box. Chalo, pehle garden chalte hain."],
     "cd-gift": ["Yahan tumhare liye ek gift box hai. Iske andar ek cake hai."],
