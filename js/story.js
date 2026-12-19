@@ -121,7 +121,7 @@
   const voiceCache = {};
   const VOICE_PRELOAD = [
     "p-start", "cd-host2", "cd-queen", "cd-majesty", "cd-tour",
-    "p-invite", "p-hello", "p-hello-after", "p-t0", "p-t3", "p-newyear",
+    "p-invite", "p-hello", "p-hello-after", "p-t0", "p-t1", "p-t2", "p-t3", "p-newyear",
     "p-chat-01", "p-chat-05", "p-chat-07", "p-fun", "p-a0", "p-a1",
     "p-gems", "p-film", "cd-gift", "cd-candle-intro", "p-wish",
     "blown", "cd-hall", "cd-cut", "bw-all", "cd-sky"
@@ -286,12 +286,19 @@
   const frameOf = (id) => WORLD.frames.find((f) => f.def.id === id);
   const GARDEN_SECTIONS = WORLD.A.memoryZones;
   const SEQ = [
-    { section: "beginning", card: "hello" }, { section: "beginning", f: "t0", k: "p-t0" },
-    { section: "beginning", f: "t3", k: "p-t3" }, { section: "beginning", card: "newyear" },
-    { section: "conversations", f: "chat-01", k: "p-chat-01" }, { section: "conversations", f: "chat-05", k: "p-chat-05" },
+    { section: "beginning", card: "hello" },
+    { section: "beginning", f: "t0", k: "p-t0" },
+    { section: "beginning", f: "t1", k: "p-t1" },
+    { section: "beginning", f: "t2", k: "p-t2" },
+    { section: "beginning", f: "t3", k: "p-t3" },
+    { section: "beginning", card: "newyear" },
+    { section: "conversations", f: "chat-01", k: "p-chat-01" },
+    { section: "conversations", f: "chat-05", k: "p-chat-05" },
     { section: "conversations", f: "chat-07", k: "p-chat-07" },
-    { section: "celebrations", f: "fun1", k: "p-fun" }, { section: "celebrations", f: "more1" },
-    { section: "portraits", f: "ph1", k: "p-a0" }, { section: "portraits", f: "ph4", k: "p-a1" },
+    { section: "celebrations", f: "fun1", k: "p-fun" },
+    { section: "celebrations", f: "more1" },
+    { section: "portraits", f: "ph1", k: "p-a0" },
+    { section: "portraits", f: "ph4", k: "p-a1" },
   ];
   const CARDKEY = { hello: ["p-hello", "p-hello-after"], newyear: ["p-newyear"] };
   function activateGardenSection(zone) {
@@ -327,6 +334,13 @@
       const px = Math.cos(zone.ang), pz = -Math.sin(zone.ang);
       await Promise.all([flyTo(e, t, 1900), walkBoth([t[0] - px * side - Math.sin(zone.ang) * depth, t[2] - pz * side - Math.cos(zone.ang) * depth], [t[0] + px * side - Math.sin(zone.ang) * depth, t[2] + pz * side - Math.cos(zone.ang) * depth])]);
       face(nad, e[0], e[2]); face(mah, (t[0] + nad.root.p[0]) / 2, (t[2] + nad.root.p[2]) / 2);
+      if (st.card === "newyear" && typeof NEWYEAR !== "undefined") {
+        await Promise.all([
+          say("p-newyear", { anim: "present" }),
+          card(`<div class="sub">${NEWYEAR.date}</div><h3>${NEWYEAR.title}</h3><div class="poem">${NEWYEAR.lines.map((l) => `<p>${l}</p>`).join("")}</div>`, { ok: "Next memory ▶" }),
+        ]);
+        return;
+      }
       for (const k of CARDKEY[st.card] || []) await say(k, { anim: "present" });
       return;
     }
