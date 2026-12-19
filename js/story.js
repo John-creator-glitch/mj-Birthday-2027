@@ -123,7 +123,7 @@
     "p-start", "cd-host2", "cd-queen", "cd-majesty", "cd-tour",
     "p-invite", "p-hello", "p-hello-after", "p-t0", "p-t1", "p-t2", "p-t3", "p-newyear",
     "p-chat-01", "p-chat-05", "p-chat-07", "p-fun", "p-a0", "p-a1",
-    "p-gems", "p-film", "cd-gift", "cd-candle-intro", "p-wish",
+    "p-gems", "p-film", "cd-gift", "p-letter", "cd-candle-intro", "p-wish",
     "blown", "cd-hall", "cd-cut", "bw-all", "cd-sky"
   ];
   function getVoiceAudio(key) {
@@ -296,6 +296,8 @@
     { section: "conversations", f: "chat-05", k: "p-chat-05" },
     { section: "conversations", f: "chat-07", k: "p-chat-07" },
     { section: "celebrations", f: "fun1", k: "p-fun" },
+    { section: "celebrations", f: "fun2" },
+    { section: "celebrations", f: "fun3" },
     { section: "celebrations", f: "more1" },
     { section: "portraits", f: "ph1", k: "p-a0" },
     { section: "portraits", f: "ph4", k: "p-a1" },
@@ -406,7 +408,20 @@
   } });
   sc.push({ name: "A Letter for Mahrukh", async run() {
     chip("A Letter for Mahrukh");
-    await card(`<div class="sub">A letter</div>` + LETTER.map((t) => `<p>${t}</p>`).join(""), { cls: "letter", ok: "Continue to the wish" });
+    let la = null;
+    if (typeof CFG !== "undefined" && CFG.recordedVoice && !S.muted) {
+      la = getVoiceAudio("p-letter");
+      la.currentTime = 0;
+      curVoice = la;
+      fadeMusic(.08, 350);
+      la.onended = () => { if (curVoice === la) curVoice = null; if (!S.muted) fadeMusic(.32, 500); };
+      la.play().catch(() => {});
+    }
+    try {
+      await card(`<div class="sub">A letter</div>` + LETTER.map((t) => `<p>${t}</p>`).join(""), { cls: "letter", ok: "Continue to the wish" });
+    } finally {
+      if (la) { try { la.pause(); } catch (_) {} if (curVoice === la) curVoice = null; if (!S.muted) fadeMusic(.32, 450); }
+    }
   } });
   sc.push({ name: "The Candle", async run() {
     chip("Make a wish"); scaleAvatars(S.W / S.H < 1.15 ? 1.3 : 1.2); A.cakeT.vis = true; A.cakeCut.vis = false; A.cakeKnife.vis = false; A.audience.vis = true; A.audienceClapping = false; A.celebrationScreen.vis = true; nad.root.vis = true; mah.root.vis = true;
