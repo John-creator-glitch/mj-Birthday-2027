@@ -21,6 +21,13 @@
     "cd-candle-intro": ["Sab log tawajjoh dein, please. Ab Mahrukh candles bujhane wali hain. Chaliye, sab mil kar celebrate karte hain!"],
     "cd-hall": ["Cake cutting ka waqt hai. Sab tumhari taraf dekh rahe hain."],
     "cd-cut": ["Happy Birthday, Mahrukh! Sab tumhare liye taaliyan baja rahe hain."],
+    "bw-all": [
+      "Mahrukh, aaj tumhara din hai, aur main chahta hoon ke tum aaj ka din dil se mehsoos karo.",
+      "Khuda tumhein hamesha khush rakhe, sehatmand rakhe, aur dil ko sukoon de.",
+      "Tum jo bhi karna chahti ho, us par yaqeen rakho. Himmat rakho, aur aage badhti raho.",
+      "Aane wale saal mein tumhe achhe mauqe milen, achhe log milen, aur woh sab kuch mile jiski tum haqdar ho.",
+      "Ek dost ki taraf se bas itni si dua. Janamdin mubarak, Mahrukh."
+    ],
     "cd-sky": ["Ab ye wish aasman tak ja rahi hai, Mahrukh."],
   };
   const line = (k) => CD[k] || NARR[k] || [k];
@@ -111,14 +118,23 @@
     if (curVoice) { try { curVoice.pause(); } catch (e) {} curVoice = null; }
     if (music && !S.muted) musicVol(.32);
   }
+  const voiceCache = {};
+  function getVoiceAudio(key) {
+    if (!voiceCache[key]) {
+      const a = new Audio(`assets/voice/${key}.mp3`);
+      a.preload = "auto";
+      voiceCache[key] = a;
+    }
+    return voiceCache[key];
+  }
   function speakClip(key, lines, fallbackMs) {
     if (S.muted) return wait(fallbackMs);
     if (typeof CFG !== "undefined" && CFG.recordedVoice && typeof key === "string") {
       return new Promise((res, rej) => {
-        const a = new Audio(`assets/voice/${key}.mp3`);
-        a.preload = "auto";
+        const a = getVoiceAudio(key);
+        a.currentTime = 0;
         curVoice = a;
-        musicVol(.09);
+        musicVol(.08);
         let done = false;
         let capTimer = null;
         const fin = () => {
@@ -129,7 +145,6 @@
           if (!S.muted) musicVol(.32);
           res();
         };
-        // Register cancellation hook so Skip/Replay stops audio immediately
         const p = { tok: S.tok, sub: S.sub, res: () => {}, rej: (e) => { try { a.pause(); } catch (_) {} fin(); rej(e); } };
         S.pend.push(p);
 
@@ -150,7 +165,8 @@
           next();
         };
 
-        a.addEventListener("loadedmetadata", scheduleCaptions, { once: true });
+        if (isFinite(a.duration) && a.duration > 0) scheduleCaptions();
+        else a.addEventListener("loadedmetadata", scheduleCaptions, { once: true });
         a.onended = fin;
         a.onerror = () => { fin(); };
         a.play().catch(fin);
@@ -366,8 +382,9 @@
     mah.anim = "cut"; nad.anim = "present";
     A.cakeKnife.vis = true; const t0 = S.ST; const op = reg({ at: S.ST + 1100 }); const tick = setInterval(() => { const k = clamp((S.ST - t0) / 950, 0, 1); A.cakeKnife.p[0] = 1.15 - 2.3 * k; A.cakeKnife.r[2] = -.45 + .9 * k; if (k >= 1) clearInterval(tick); }, 30); try { await op; } finally { clearInterval(tick); }
     A.cakeKnife.vis = false; A.cakeCut.vis = true; A.audienceClapping = true; (A.flames || []).forEach((f) => f.vis = false); nad.anim = "clap"; mah.anim = "celebrate";
-    await say("cd-cut", { anim: "celebrate" }); confetti(CG[0], CG[1] + 5, CG[2] + 3, 48); await wait(700);
-    for (const k of WISH_KEYS) { await say(k, { anim: "talk", keep: true }); if (k === "bw3") confetti(CG[0], CG[1] + 6, CG[2] + 3, 48); }
+    await say("cd-cut", { anim: "celebrate" }); confetti(CG[0], CG[1] + 5, CG[2] + 3, 48);
+    setTimeout(() => { if (!S.paused) confetti(CG[0], CG[1] + 6, CG[2] + 3, 48); }, 6000);
+    await say("bw-all", { anim: "talk", keep: true });
     nad.anim = "idle"; mah.anim = "idle"; A.audienceClapping = false; A.audience.vis = false; A.celebrationScreen.vis = false; await cp; await wait(400);
   } });
   sc.push({ name: "A Wish in the Sky", async run() {
