@@ -104,13 +104,66 @@
     el.innerHTML = html + `<div class="btns"><button class="main" id="cardok">${(btns && btns.ok) || "Continue"}</button></div>`; ovShow("card");
     return waitBtn("cardok").then(() => ovHide("card"), (e) => { ovHide("card"); throw e; });
   }
-  /* ---------- narration ---------- */
+  /* ---------- voice narration (recorded MP3 / free nostalgic browser voice) ---------- */
+  let curVoice = null;
+  function stopVoice() {
+    if (curVoice) { try { curVoice.pause(); } catch (e) {} curVoice = null; }
+    if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    if (music && !S.muted) musicVol(.32);
+  }
+  function pickVoice(preferHindi) {
+    if (!window.speechSynthesis) return null;
+    const vs = window.speechSynthesis.getVoices() || [];
+    if (preferHindi) {
+      return vs.find(v => /hi-IN|ur-PK/i.test(v.lang)) || vs.find(v => /en-IN|en-GB|en-US/i.test(v.lang)) || vs[0] || null;
+    }
+    return vs.find(v => /Natural|Neural|Google UK English Male|Daniel|Rishi|en-IN/i.test(v.name)) || vs.find(v => /en-GB|en-IN|en-US/i.test(v.lang)) || vs[0] || null;
+  }
+  function speakLine(key, idx, text, fallbackMs) {
+    if (S.muted) return wait(fallbackMs);
+    if (typeof CFG !== "undefined" && CFG.recordedVoice && typeof key === "string") {
+      return new Promise((res) => {
+        const a = new Audio(`assets/voice/${key}-${idx}.mp3`);
+        curVoice = a;
+        musicVol(.09);
+        let done = false;
+        const fin = () => { if (done) return; done = true; curVoice = null; if (!S.muted) musicVol(.32); res(); };
+        a.onended = fin;
+        a.onerror = () => { curVoice = null; fin(); };
+        a.play().catch(fin);
+      });
+    }
+    if (window.speechSynthesis) {
+      const hindiLine = typeof SPEAK !== "undefined" && SPEAK[key] && SPEAK[key][idx];
+      const v = pickVoice(!!hindiLine);
+      const utterText = hindiLine && v && /hi-IN|ur-PK/i.test(v.lang) ? hindiLine : text;
+      return new Promise((res) => {
+        let done = false;
+        const fin = () => { if (done) return; done = true; if (!S.muted) musicVol(.32); res(); };
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(utterText);
+          if (v) u.voice = v;
+          u.lang = (v && v.lang) || "en-IN";
+          u.rate = 0.89;
+          u.pitch = 0.92;
+          u.volume = 0.9;
+          u.onstart = () => musicVol(.10);
+          u.onend = fin;
+          u.onerror = fin;
+          window.speechSynthesis.speak(u);
+          setTimeout(fin, Math.max(fallbackMs + 1800, 9000));
+        } catch (e) { fin(); }
+      });
+    }
+    return wait(fallbackMs);
+  }
   async function say(key, o = {}) {
     const lines = Array.isArray(key) ? key : line(key); const who = o.who || "n"; const C = who === "n" ? nad : mah; const poses = (POSES && POSES[key]) || [];
     for (let i = 0; i < lines.length; i++) {
       const pa = o.anim || POSEMAP[poses[i] || "idle"] || "talk"; C.anim = pa === "idle" ? "talk" : pa; C.talk = true;
       caption(who === "n" ? "Nadab" : "Mahrukh", lines[i]);
-      await wait(clamp(lines[i].length * 56, 2400, 5800));
+      await speakLine(key, i, lines[i], clamp(lines[i].length * 56, 2400, 5800));
     }
     await wait(700);
     C.talk = false; if (!o.keep) C.anim = "idle"; capOff();
@@ -120,7 +173,7 @@
   function startMusic() { try { music = new Audio(MUSIC); music.loop = true; music.volume = 0; music.play().then(() => { let v = 0; const t = setInterval(() => { v = Math.min(.32, v + .02); music.volume = S.muted ? 0 : v; if (v >= .32) clearInterval(t); }, 120); }).catch(() => { music = null; }); } catch (e) { music = null; } }
   const musicVol = (v) => { if (music && !S.muted) music.volume = v; };
   window.KingdomAudio = {
-    pause() { if (music && !music.paused) music.pause(); },
+    pause() { stopVoice(); if (music && !music.paused) music.pause(); },
     resumeIfAllowed() { if (music && music.paused && !S.muted && S.started) music.play().catch(() => {}); },
   };
 
@@ -355,10 +408,10 @@
   function menuMark() { menu.querySelectorAll("button").forEach((b, i) => b.classList.toggle("cur", i === S.scene)); }
   menu.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; menu.classList.add("hide"); $("bmenu").setAttribute("aria-expanded", "false"); go(+b.dataset.i); });
   $("bmenu").onclick = () => { const h = menu.classList.toggle("hide"); $("bmenu").setAttribute("aria-expanded", String(!h)); };
-  $("bpause").onclick = () => { S.paused = !S.paused; $("bpause").classList.toggle("on", S.paused); $("bpause").firstChild.nodeValue = S.paused ? "▶" : "Ⅱ"; if (music) S.paused ? music.pause() : (!S.muted && music.play().catch(() => { })); };
-  $("bskip").onclick = () => { if (S.scene < sc.length - 1) go(S.scene + 1); };
-  $("breplay").onclick = () => go(Math.max(0, S.scene));
-  $("bmute").onclick = () => { S.muted = !S.muted; $("bmute").setAttribute("aria-pressed", String(S.muted)); $("bmute").firstChild.nodeValue = S.muted ? "🔇" : "🔊"; if (music) music.volume = S.muted ? 0 : .32; };
+  $("bpause").onclick = () => { S.paused = !S.paused; $("bpause").classList.toggle("on", S.paused); $("bpause").firstChild.nodeValue = S.paused ? "▶" : "Ⅱ"; if (S.paused) stopVoice(); if (music) S.paused ? music.pause() : (!S.muted && music.play().catch(() => { })); };
+  $("bskip").onclick = () => { stopVoice(); if (S.scene < sc.length - 1) go(S.scene + 1); };
+  $("breplay").onclick = () => { stopVoice(); go(Math.max(0, S.scene)); };
+  $("bmute").onclick = () => { S.muted = !S.muted; $("bmute").setAttribute("aria-pressed", String(S.muted)); $("bmute").firstChild.nodeValue = S.muted ? "🔇" : "🔊"; if (S.muted) stopVoice(); if (music) music.volume = S.muted ? 0 : .32; };
   $("cinemaPlay").onclick = async () => {
     const video = $("cinemaVideo"), status = $("cinemaStatus");
     status.textContent = "";
