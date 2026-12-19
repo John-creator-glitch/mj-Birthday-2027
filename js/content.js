@@ -224,7 +224,7 @@ const NARR = {
   "quiz-low": ["Koi baat nahi. Isi liye to ye diary banayi hai."],
   "p-cert": ["Aur ye raha tumhara official certificate.", "Best larka in female version. Naam hi kaafi hai."],
   "p-wish": ["Aur ab aakhri kaam. Aankhein band karo.", "Dil se ek wish maango. Phir mombatti bujha do."],
-  "blown": ["Wish ho gayi. Allah kare har wish poori ho.", "Chaho to use jar mein daal do, jaise humne memory jar mein rakha tha. Sirf tumhe dikhegi.", "Aur haan… cake abhi bhi pending hai."],
+  "blown": ["Wish ho gayi. Khuda kare har wish poori ho.", "Chaho to use jar mein daal do, jaise humne memory jar mein rakha tha. Sirf tumhe dikhegi.", "Aur haan… cake abhi bhi pending hai."],
   "p-end": ["Kahani yahan khatam nahi hoti, bas ek page palatta hai.", "Shukriya, Mahrukh, ek dost banne ke liye.", "Janamdin mubarak. Hamesha muskurati raho."],
 };
 // Avatar pose per line (idle, wave, point, cheer, heart, hold, clap, shrug, think). Missing = point, idle
@@ -306,7 +306,7 @@ const SPEAK = {
   "p-letter": ["अब एक लेटर। जो दिल में था, वही लिखा है।", "आराम से सुनना।"],
   "p-voice": ["एक आख़िरी चीज़। एक आवाज़, सिर्फ़ तुम्हारे लिए।", "प्ले दबाओ।"],
   "p-wish": ["और अब आख़िरी काम। आँखें बंद करो।", "दिल से एक विश माँगो। फिर मोमबत्ती बुझा दो।"],
-  "blown": ["विश हो गई। अल्लाह करे हर विश पूरी हो।", "चाहो तो उसे जार में डाल दो, जैसे हमने मेमोरी जार में रखा था। सिर्फ़ तुम्हें दिखेगी।", "और हाँ… केक अभी भी पेंडिंग है।"],
+  "blown": ["विश हो गई। ख़ुदा करे हर विश पूरी हो।", "चाहो तो उसे जार में डाल दो, जैसे हमने मेमोरी जार में रखा था। सिर्फ़ तुम्हें दिखेगी।", "और हाँ… केक अभी भी पेंडिंग है।"],
   "p-end": ["कहानी यहाँ ख़त्म नहीं होती, बस एक पन्ना पलटता है।", "शुक्रिया, महरुख़, एक दोस्त बनने के लिए।", "जन्मदिन मुबारक। हमेशा मुस्कुराती रहो।"],
 };
 // The letter, same order as LETTER
@@ -412,7 +412,7 @@ Object.assign(POSES, { "bridge-timeline": ["point"], "bridge-museum": ["point"],
 Object.assign(NARR, {
   "p-start": ["Assalam o alaikum, Mahrukh.", "Janamdin bahut bahut mubarak ho!", "Aaj ka din sirf tumhara hai."],
   "bw1": ["Mahrukh, aaj tumhara din hai, aur main chahta hoon ke tum aaj ka din dil se mehsoos karo."],
-  "bw2": ["Allah tumhein hamesha khush rakhe, sehatmand rakhe, aur dil ko sukoon de."],
+  "bw2": ["Khuda tumhein hamesha khush rakhe, sehatmand rakhe, aur dil ko sukoon de."],
   "bw3": ["Tum jo bhi karna chahti ho, us par yaqeen rakho. Himmat rakho, aur aage badhti raho."],
   "bw4": ["Aane wale saal mein tumhe achhe mauqe milen, achhe log milen, aur woh sab kuch milen jiski tum haqdar ho."],
   "bw5": ["Ek dost ki taraf se bas itni si dua. Janamdin mubarak, Mahrukh."],
@@ -429,7 +429,7 @@ Object.assign(NARR, {
 Object.assign(SPEAK, {
   "p-start": ["अस्सलामु अलैकुम, महरुख़।", "जन्मदिन बहुत बहुत मुबारक हो!", "आज का दिन सिर्फ़ तुम्हारा है।"],
   "bw1": ["महरुख़, आज तुम्हारा दिन है, और मैं चाहता हूँ के तुम आज का दिन दिल से महसूस करो।"],
-  "bw2": ["अल्लाह तुम्हें हमेशा ख़ुश रखे, सेहतमंद रखे, और दिल को सुकून दे।"],
+  "bw2": ["ख़ुदा तुम्हें हमेशा ख़ुश रखे, सेहतमंद रखे, और दिल को सुकून दे।"],
   "bw3": ["तुम जो भी करना चाहती हो, उस पर यक़ीन रखो। हिम्मत रखो, और आगे बढ़ती रहो।"],
   "bw4": ["आने वाले साल में तुम्हें अच्छे मौक़े मिलें, अच्छे लोग मिलें, और वो सब कुछ मिले जिसकी तुम हक़दार हो।"],
   "bw5": ["एक दोस्त की तरफ़ से बस इतनी सी दुआ। जन्मदिन मुबारक, महरुख़।"],

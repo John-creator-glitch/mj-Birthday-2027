@@ -2,97 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#100E20">
-<title>MAHRUKH — The Celestial Kingdom</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌙%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/app.css?v=12">
+<meta http-equiv="refresh" content="0; url=index.html">
+<title>MAHRUKH — Redirecting to Unified Experience</title>
 </head>
-<body>
-<canvas id="gl" aria-label="A 3D celestial kingdom with Nadab as host and Mahrukh as birthday star."></canvas>
-
-<section id="premiere" aria-label="Documentary premiere">
-  <div class="premiere-copy">
-    <p class="k"><span aria-hidden="true">✦</span> Celestial birthday premiere <span aria-hidden="true">✦</span></p>
-    <h1>BIRTHDAY QUEEN</h1>
-    <p class="premiere-sub">A World of Her Own</p>
-    <p class="premiere-date">9 January 2027 <span aria-hidden="true">·</span> A celebration made for Mahrukh</p>
-  </div>
-  <video id="premiereVideo" controls playsinline preload="auto" poster="assets/images/posters/Mahrukh_Celestial_Princess_Documentary_Cover.png">
-    <source src="assets/video/documentary-premiere.mp4" type="video/mp4">
-  </video>
-  <div class="premiere-actions">
-    <button class="main" id="watchDocumentary">Watch the Documentary</button>
-    <button id="skipPremiere"><span aria-hidden="true">✦</span> Enter 3D Kingdom</button>
-    <p id="premiereStatus" role="status" aria-live="polite"></p>
-  </div>
-</section>
-
-<div id="title">
-  <p class="k">Welcome to Mahrukh's world</p>
-  <h1>Mahrukh<br><em>The Celestial Kingdom</em></h1>
-  <p class="s">A birthday, a premiere, and a world made for her.</p>
-  <div class="opts"><button class="main" id="enter">Enter the kingdom</button></div>
-  <small>Use the controls at the bottom to pause, skip, mute or turn captions off.</small>
-  <div id="load">Preparing the kingdom…</div>
-</div>
-
-<div id="chip"></div>
-<div id="big"><h2></h2><p></p></div>
-<div id="wishRise" class="wish-rise" aria-hidden="true"><span>✦</span><strong>May every wish reach the stars</strong></div>
-<div id="hint"></div>
-<div id="cap" role="status" aria-live="polite"><b></b><span></span></div>
-<div id="gemBubble" class="gem-bubble" role="status" aria-live="polite" aria-hidden="true"><small></small><strong></strong><span></span></div>
-<div id="gnav" class="hide"><button id="gprev" aria-label="Previous memory">◀ Back</button><button id="gnext" class="main" aria-label="Next memory">Next ▶</button></div>
-<nav id="gardenTabs" class="hide" role="tablist" aria-label="Memory garden sections">
-  <button type="button" role="tab" data-section="beginning" aria-selected="false">The Beginning</button>
-  <button type="button" role="tab" data-section="conversations" aria-selected="false">Conversations</button>
-  <button type="button" role="tab" data-section="celebrations" aria-selected="false">Celebrations</button>
-  <button type="button" role="tab" data-section="portraits" aria-selected="false">Little Moments</button>
-</nav>
-
-<div id="dock" class="hide" role="toolbar" aria-label="Controls">
-  <button id="bpause" aria-label="Pause">Ⅱ<span class="lbl"> Pause</span></button>
-  <button id="bskip" aria-label="Skip to next chapter">⏭<span class="lbl"> Skip</span></button>
-  <button id="bmute" aria-label="Mute music" aria-pressed="false">🔊<span class="lbl"> Sound</span></button>
-  <button id="bcap" aria-label="Captions" aria-pressed="true" class="on">CC<span class="lbl"> Captions</span></button>
-  <button id="breplay" aria-label="Replay this chapter">↻<span class="lbl"> Replay</span></button>
-  <button id="bmenu" aria-label="Chapters" aria-expanded="false">☰<span class="lbl"> Chapters</span></button>
-</div>
-<div id="menu" class="hide"></div>
-
-<div id="card" class="ov"><div class="panel" id="cardp"></div></div>
-<div id="film" class="ov" role="dialog" aria-modal="true" aria-label="Celestial Cinema documentary screening">
-  <div class="panel film-panel">
-    <div class="sub">Celestial Cinema · Documentary screening</div>
-    <h3>Who is Mahrukh?</h3>
-    <p class="cinema-intro">Nadab, your host, presents Mahrukh's documentary - a chance to meet her through her story.</p>
-    <video id="cinemaVideo" controls playsinline preload="metadata" poster="assets/images/posters/Mahrukh_Celestial_Princess_Documentary_Cover.png" aria-label="Mahrukh documentary rough cut">
-      <source src="assets/video/mahrukh-documentary-rough-cut.mp4" type="video/mp4">
-    </video>
-    <p id="cinemaStatus" role="status" aria-live="polite"></p>
-    <div class="btns"><button class="main" id="cinemaPlay">Play the documentary</button><button id="filmdone">Continue</button></div>
-  </div>
-</div>
-<div id="wish" class="ov"><div class="panel"><div class="sub">Make a wish</div><h3>Close your eyes</h3><p>Think of one wish. Then blow out the candles.</p><div id="micmeter" class="hide"><i></i></div><div class="btns"><button class="main" id="blowbtn">Blow out the candles</button><button id="micbtn">Use my microphone</button></div></div></div>
-<div id="lightbox" class="ov" role="dialog" aria-modal="false" aria-label="Memory photograph">
-  <button id="lbClose" class="lightbox-close" aria-label="Close memory">Close ×</button>
-  <figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure>
-</div>
-<div id="flash"></div>
-
-<div id="nogl">
-  <h1>Mahrukh: The Celestial Dream</h1>
-  <p style="text-align:center;max-width:46ch;margin:0 auto 24px">Your device can't show the 3D kingdom, so here is the album instead.</p>
-  <div id="nogl-list"></div>
-</div>
-
-<script src="js/content.js?v=8"></script>
-<script src="js/gl.js"></script>
-<script src="js/chars.js?v=6"></script>
-<script src="js/world.js?v=11"></script>
-<script src="js/story.js?v=25"></script>
+<body style="background:#100E20;color:#F2EDE6;font-family:sans-serif;display:grid;place-items:center;height:100vh;margin:0">
+<p>Opening <a href="index.html" style="color:#D5B46B">MAHRUKH — A World of Her Own</a>…</p>
 </body>
 </html>

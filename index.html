@@ -10,54 +10,112 @@
 <link rel="preload" href="assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/app.css?v=12">
+<link rel="stylesheet" href="css/unified.css">
 </head>
-<body class="locked">
-<canvas id="sky" aria-hidden="true"></canvas>
+<body>
+<canvas id="gl" aria-label="A 3D celestial kingdom with Nadab as host and Mahrukh as birthday star."></canvas>
 
-<header class="bar" id="bar">
-  <a class="brand" href="#open" aria-label="Back to the opening">Mahrukh</a>
-  <nav aria-label="Chapters">
-    <a href="#greeting">Greeting</a><a href="#beginning">Beginning</a><a href="#chats">Diary</a><a href="#y2023">Years</a><a href="#gallery">Photographs</a><a href="#films">Screening Room</a><a href="#surprises">Surprises</a><a href="#letter">Letter</a>
-  </nav>
-  <button class="music" id="music" aria-pressed="false" aria-label="Music"><i></i><i></i><i></i><span>Music off</span></button>
-</header>
-
-<main>
-<section id="open">
-  <div class="mark">
-    <h1 id="title" aria-label="Mahrukh">Mahrukh</h1>
-    <p class="sub" id="sub">A World of Her Own · 9 January 2027</p>
+<!-- 01 — Cinematic Opening & Documentary Premiere -->
+<section id="premiere" aria-label="Documentary premiere">
+  <div class="premiere-copy">
+    <p class="k"><span aria-hidden="true">✦</span> Celestial birthday premiere <span aria-hidden="true">✦</span></p>
+    <h1>BIRTHDAY QUEEN</h1>
+    <p class="premiere-sub">A World of Her Own</p>
+    <p class="premiere-date">9 January 2027 <span aria-hidden="true">·</span> A celebration made for Mahrukh</p>
   </div>
-  <div class="cta" id="cta">
-    <div class="env" id="env" aria-hidden="true">
-      <div class="back"></div>
-      <div class="card"><span>For Mahrukh</span></div>
-      <div class="pocket"></div>
-      <div class="flap"></div>
-      <div class="wax"></div>
-    </div>
-    <button class="btn primary" id="openBtn" type="button">Open Your Little World</button>
-    <button class="btn quiet" id="skipBtn" type="button">Skip the opening</button>
-    <p class="fine">Nothing plays until you turn the music on.</p>
+  <video id="premiereVideo" controls playsinline preload="auto" poster="assets/images/posters/Mahrukh_Celestial_Princess_Documentary_Cover.png">
+    <source src="assets/video/documentary-premiere.mp4" type="video/mp4">
+  </video>
+  <div class="premiere-actions">
+    <button class="main" id="watchDocumentary">Watch the Documentary</button>
+    <button id="skipPremiere"><span aria-hidden="true">✦</span> Enter the Kingdom</button>
+    <p id="premiereStatus" role="status" aria-live="polite"></p>
   </div>
 </section>
 
-<section id="greeting" class="sec ch-greet"></section>
-<section id="beginning" class="sec ch2022"></section>
-<section id="chats" class="sec"></section>
-<nav id="rail" aria-label="Years"></nav>
-<div id="years">
-  <section id="y2023" class="ch-y c23"></section>
-  <section id="y2024" class="ch-y c24"></section>
-  <section id="y2025" class="ch-y c25"></section>
-  <section id="y2026" class="ch-y c26"></section>
+<!-- Unified Chapter Navigation Bar -->
+<nav id="worldNav" class="hide" aria-label="Explore Mahrukh's world">
+  <button type="button" class="wn-btn active" data-target="kingdom">3D Kingdom</button>
+  <button type="button" class="wn-btn" data-target="#greeting">Her Universe</button>
+  <button type="button" class="wn-btn" data-target="#chats">Our Journey</button>
+  <button type="button" class="wn-btn" data-target="#gallery">Gallery</button>
+  <button type="button" class="wn-btn" data-target="#films">Screening Room</button>
+  <button type="button" class="wn-btn" data-target="#surprises">Surprise Room</button>
+  <button type="button" class="wn-btn" data-target="#letter">Moonshine</button>
+</nav>
+
+<!-- 02 — 3D Kingdom UI Overlays & Controls -->
+<div id="title" class="off">
+  <p class="k">Welcome to Mahrukh's world</p>
+  <h1>Mahrukh<br><em>The Celestial Kingdom</em></h1>
+  <p class="s">A birthday, a premiere, and a world made for her.</p>
+  <div class="opts"><button class="main" id="enter">Enter the kingdom</button></div>
+  <small>Use the controls at the bottom to pause, skip, mute or turn captions off.</small>
+  <div id="load">Preparing the kingdom…</div>
 </div>
-<section id="gallery" class="sec"></section>
-<section id="films" class="sec"></section>
-<section id="surprises" class="sec"></section>
-<section id="appreciation" class="sec"></section>
-<section id="letter" class="sec"></section>
-<section id="end"></section>
+
+<div id="chip"></div>
+<div id="big"><h2></h2><p></p></div>
+<div id="wishRise" class="wish-rise" aria-hidden="true"><span>✦</span><strong>May every wish reach the stars</strong></div>
+<div id="hint"></div>
+<div id="cap" role="status" aria-live="polite"><b></b><span></span></div>
+<div id="gemBubble" class="gem-bubble" role="status" aria-live="polite" aria-hidden="true"><small></small><strong></strong><span></span></div>
+<div id="gnav" class="hide"><button id="gprev" aria-label="Previous memory">◀ Back</button><button id="gnext" class="main" aria-label="Next memory">Next ▶</button></div>
+<nav id="gardenTabs" class="hide" role="tablist" aria-label="Memory garden sections">
+  <button type="button" role="tab" data-section="beginning" aria-selected="false">The Beginning</button>
+  <button type="button" role="tab" data-section="conversations" aria-selected="false">Conversations</button>
+  <button type="button" role="tab" data-section="celebrations" aria-selected="false">Celebrations</button>
+  <button type="button" role="tab" data-section="portraits" aria-selected="false">Little Moments</button>
+</nav>
+
+<div id="dock" class="hide" role="toolbar" aria-label="Controls">
+  <button id="bpause" aria-label="Pause">Ⅱ<span class="lbl"> Pause</span></button>
+  <button id="bskip" aria-label="Skip to next chapter">⏭<span class="lbl"> Skip</span></button>
+  <button id="bmute" aria-label="Mute music" aria-pressed="false">🔊<span class="lbl"> Sound</span></button>
+  <button id="bcap" aria-label="Captions" aria-pressed="true" class="on">CC<span class="lbl"> Captions</span></button>
+  <button id="breplay" aria-label="Replay this chapter">↻<span class="lbl"> Replay</span></button>
+  <button id="bmenu" aria-label="Chapters" aria-expanded="false">☰<span class="lbl"> Chapters</span></button>
+</div>
+<div id="menu" class="hide"></div>
+
+<div id="card" class="ov"><div class="panel" id="cardp"></div></div>
+<div id="film" class="ov" role="dialog" aria-modal="true" aria-label="Celestial Cinema documentary screening">
+  <div class="panel film-panel">
+    <div class="sub">Celestial Cinema · Documentary screening</div>
+    <h3>Who is Mahrukh?</h3>
+    <p class="cinema-intro">Nadab, your host, presents Mahrukh's documentary - a chance to meet her through her story.</p>
+    <video id="cinemaVideo" controls playsinline preload="metadata" poster="assets/images/posters/Mahrukh_Celestial_Princess_Documentary_Cover.png" aria-label="Mahrukh documentary rough cut">
+      <source src="assets/video/mahrukh-documentary-rough-cut.mp4" type="video/mp4">
+    </video>
+    <p id="cinemaStatus" role="status" aria-live="polite"></p>
+    <div class="btns"><button class="main" id="cinemaPlay">Play the documentary</button><button id="filmdone">Continue</button></div>
+  </div>
+</div>
+<div id="wish" class="ov"><div class="panel"><div class="sub">Make a wish</div><h3>Close your eyes</h3><p>Think of one wish. Then blow out the candles.</p><div id="micmeter" class="hide"><i></i></div><div class="btns"><button class="main" id="blowbtn">Blow out the candles</button><button id="micbtn">Use my microphone</button></div></div></div>
+<div id="lightbox" class="ov" role="dialog" aria-modal="false" aria-label="Memory photograph">
+  <button id="lbClose" class="lightbox-close" aria-label="Close memory">Close ×</button>
+  <figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure>
+</div>
+<div id="flash"></div>
+
+<!-- 03 — All Memories in One World (Preserved Website 1 Chapters) -->
+<main id="memoryWorld" hidden aria-label="All memories and chapters">
+  <section id="greeting" class="sec ch-greet"></section>
+  <section id="beginning" class="sec ch2022"></section>
+  <section id="chats" class="sec"></section>
+  <div id="years">
+    <section id="y2023" class="ch-y c23"></section>
+    <section id="y2024" class="ch-y c24"></section>
+    <section id="y2025" class="ch-y c25"></section>
+    <section id="y2026" class="ch-y c26"></section>
+  </div>
+  <section id="gallery" class="sec"></section>
+  <section id="films" class="sec"></section>
+  <section id="surprises" class="sec"></section>
+  <section id="appreciation" class="sec"></section>
+  <section id="letter" class="sec"></section>
+  <section id="end"></section>
 </main>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="Photograph viewer" hidden>
@@ -67,22 +125,21 @@
   <button class="lb-n" aria-label="Next photograph">›</button>
   <div class="lb-c"></div>
 </div>
-<div id="veil" aria-hidden="true"></div>
-<div id="lockGate" role="dialog" aria-modal="true" aria-label="Private archive check" hidden>
-  <div class="lock-box">
-    <p class="lock-k">Private Archive</p>
-    <h2 id="lockQ"></h2>
-    <input id="lockIn" type="text" autocomplete="off" placeholder="Your answer">
-    <p id="lockErr" aria-live="polite"></p>
-    <button class="btn primary" id="lockBtn" type="button">Unlock</button>
-  </div>
+
+<div id="nogl">
+  <h1>Mahrukh: The Celestial Dream</h1>
+  <p style="text-align:center;max-width:46ch;margin:0 auto 24px">Your device can't show the 3D kingdom, so here is the album instead.</p>
+  <div id="nogl-list"></div>
 </div>
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
-<script src="vendor/lenis.min.js"></script>
-<script src="js/content.js?v=8"></script>
+<script src="js/content.js?v=9"></script>
 <script src="js/diary.js"></script>
-<script src="js/site.js"></script>
+<script src="js/gl.js"></script>
+<script src="js/chars.js?v=7"></script>
+<script src="js/world.js?v=12"></script>
+<script src="js/story.js?v=26"></script>
+<script src="js/unified.js"></script>
 </body>
 </html>

@@ -119,6 +119,10 @@
   let music = null;
   function startMusic() { try { music = new Audio(MUSIC); music.loop = true; music.volume = 0; music.play().then(() => { let v = 0; const t = setInterval(() => { v = Math.min(.32, v + .02); music.volume = S.muted ? 0 : v; if (v >= .32) clearInterval(t); }, 120); }).catch(() => { music = null; }); } catch (e) { music = null; } }
   const musicVol = (v) => { if (music && !S.muted) music.volume = v; };
+  window.KingdomAudio = {
+    pause() { if (music && !music.paused) music.pause(); },
+    resumeIfAllowed() { if (music && music.paused && !S.muted && S.started) music.play().catch(() => {}); },
+  };
 
   /* ---------- scenes ---------- */
   // Stylised, clearly non-photo-accurate 3D avatars for Nadab and Mahrukh.
@@ -465,8 +469,20 @@
   const enterWorld = async () => {
     const premiere = $("premiere");
     const video = $("premiereVideo");
+    const worldNav = $("worldNav");
     video.pause();
-    premiere.classList.add("done");
+    if (!RM && window.gsap && !premiere.classList.contains("done")) {
+      gsap.to(premiere, {
+        opacity: 0,
+        scale: 1.04,
+        duration: 1.0,
+        ease: "power2.inOut",
+        onComplete: () => premiere.classList.add("done"),
+      });
+    } else {
+      premiere.classList.add("done");
+    }
+    if (worldNav) worldNav.classList.remove("hide");
     $("title").classList.add("off");
     $("dock").classList.remove("hide");
     if (!S.started) {

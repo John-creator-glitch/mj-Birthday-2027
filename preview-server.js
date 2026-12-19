@@ -102,7 +102,7 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(4177, "127.0.0.1", () => {
-  console.log("Preview: http://127.0.0.1:4177/kingdom.html");
+  console.log("Preview: http://127.0.0.1:4177/");
 });
 
 server.on("error", (error) => {

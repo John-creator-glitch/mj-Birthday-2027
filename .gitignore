@@ -4,3 +4,8 @@ desktop.ini
 node_modules/
 *.log
 .agents/
+production_3d/references/
+*.blend
+*.blend1
+
+backups/

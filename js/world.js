@@ -156,6 +156,9 @@ function palace(parent) {
 }
 function courtyard(parent) {
   const C = joint(parent, "court", [0, 0, 0]);
+  // royal stone-and-gold walkway connecting fountain and palace
+  box_(C, "#DFD3E8", [0, .03, 5.2], [2.4, .06, 8.6], { sp: .35 });
+  for (const sx of [-1.22, 1.22]) box_(C, PAL.gold, [sx, .05, 5.2], [.08, .05, 8.6], { em: .18, sp: .8 });
   // fountain
   const f = joint(C, "fountain", [0, 0, 6.8]);
   part(f, "b", CY(1.2, 1.35), "#EDE4F5", [0, .22, 0], [1, .44, 1], { sp: .4 }); part(f, "w", CY(1.05, 1.05), PAL.blue, [0, .42, 0], [1, .05, 1], { em: .5, lit: .3 });
@@ -169,6 +172,14 @@ function courtyard(parent) {
 function gate(parent, x, y, z) {
   const G = joint(parent, "gate", [x, y, z]); WORLD.A.gate = G; G.rad = 15;
   part(G, "ring", TOR, PAL.gold, [0, 0, 0], [12, 12, 12], { em: .55, sp: .9 }); part(G, "ring2", TOR, "#FFF4D6", [0, 0, 0], [11, 11, 11], { em: .8, lit: .3 });
+  // grand golden entrance pillars & cloud mist
+  for (const sx of [-1, 1]) {
+    part(G, "pillar", CY(.55, .7), "#E8DDEA", [sx * 7.2, -2.5, 0], [1, 9.5, 1], { sp: .45 });
+    part(G, "pBase", CY(.85, .95), PAL.gold, [sx * 7.2, -7.0, 0], [1, .6, 1], { sp: .8, em: .15 });
+    part(G, "pCap", CY(.8, .65), PAL.gold, [sx * 7.2, 2.3, 0], [1, .5, 1], { sp: .85, em: .2 });
+    part(G, "pOrb", SPH, "#FFF4D6", [sx * 7.2, 3.2, 0], [.55, .55, .55], { em: .9, lit: .2 });
+    part(G, "cloud", SPH, "#F6EEF9", [sx * 8.4, -6.4, 1.2], [3.6, 1.4, 2.6], { alpha: .45, lit: .3 });
+  }
   const sw = part(G, "sw", PLN, "#B9A6E8", [0, 0, 0], [11, 11, 1], { add: true, alpha: .4, dbl: true }); sw.gate = 1; WORLD.glow.push(sw); sw.base = .4;
   const sw2 = part(G, "sw2", SPH, "#F3C9D6", [0, 0, 0], [4, 4, .25], { add: true, alpha: .28 }); WORLD.glow.push(sw2); sw2.base = .28;
   for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283; part(G, "gem", SPH, i % 2 ? "#F3C9D6" : "#B9A6E8", [Math.cos(a) * 6.0, Math.sin(a) * 6.0, 0], [.3, .3, .3], { em: .9, lit: .2 }); }
@@ -291,7 +302,12 @@ function celebrationStage(parent) {
   const screen = part(screenSet, "birthday-screen", BOX, "#FFFFFF", [0, 7.6, -14], [12, 6.75, .12], { sp: .4 }); screen.tex = makeBirthdayScreen();
   box_(screenSet, PAL.gold, [0, 11.05, -14], [12.5, .14, .2], { sp: .8, em: .15 });
   box_(screenSet, PAL.gold, [0, 4.15, -14], [12.5, .14, .2], { sp: .8, em: .15 });
-  for (const x of [-6.2, 6.2]) box_(screenSet, PAL.gold, [x, 7.6, -14], [.14, 7, .2], { sp: .8, em: .15 });
+  for (const x of [-6.2, 6.2]) {
+    box_(screenSet, PAL.gold, [x, 7.6, -14], [.14, 7, .2], { sp: .8, em: .15 });
+    part(screenSet, "scol", CY(.28, .34), "#E8DDEA", [x * 1.15, 3.8, -13.6], [1, 7.6, 1], { sp: .45 });
+    part(screenSet, "scap", SPH, PAL.gold, [x * 1.15, 7.8, -13.6], [.42, .42, .42], { em: .45, sp: .8 });
+  }
+  part(screenSet, "floorRing", TOR, PAL.gold, [0, .06, 3.0], [4.2, 4.2, .08], { r: [Math.PI / 2, 0, 0], em: .22, sp: .85 });
   const audience = joint(parent, "cake-audience", [0, 0, 0]); audience.vis = false; WORLD.A.audience = audience; WORLD.A.audienceClapping = false;
   const colors = ["#6C547E", "#78556B", "#526F79", "#8A654E", "#5A6D58", "#71536E", "#7C6554", "#526275"];
   const skins = ["#C9A88F", "#D7AF91", "#A9785E", "#E1B999", "#B8876A", "#D4B49A", "#9B715C", "#E5C5A6"];
@@ -327,6 +343,11 @@ function buildWorld() {
   // main island with palace
   const H = island(R, 0, 0, 0, 14.5, { amp: 0, rad: 34 }); WORLD.A.home = H;
   palace(H); courtyard(H);
+  // soft celestial clouds cradling the main palace island
+  for (let i = 0; i < (SMALL ? 6 : 12); i++) {
+    const a = i / (SMALL ? 6 : 12) * 6.283;
+    part(H, "cld", SPH, "#E8DCF4", [Math.cos(a) * 14.2, -1.6 - (i % 2) * .6, Math.sin(a) * 14.2], [4.2 + (i % 3), 1.4, 3.6], { alpha: .32, lit: .25 });
+  }
   waterfall(H, -9, -.2, 7.6, -.8, 2.8, 14); waterfall(H, 9, -.2, 7.6, .8, 2.8, 14); waterfall(H, 0, -.2, -12.3, Math.PI, 4, 14);
   sparkleField(H, SMALL ? 25 : 60, 10, .6, 6);
   cakeTable(R);
