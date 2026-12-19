@@ -16,7 +16,7 @@
     "cd-host2": ["Main Nadab hoon, aur aaj main tumhara host hoon.", "Aaj tum is kingdom ki Queen ho, ye kingdom sirf tumhare liye banaya gaya hai."],
     "cd-queen": ["Presenting the special person, the Queen of the Celestial Kingdom,", "Mahrukh."],
     "cd-majesty": ["Her Majesty, Queen Mahrukh."],
-    "cd-tour": ["Ye tumhari kingdom hai, Mahrukh.", "Udhar Garden of Memories hai, jahan hamari yaadein rakhi hain.", "Is taraf cinema, aur aage tumhare liye ek gift box. Chalo, pehle garden chalte hain."],
+    "cd-tour": ["Ye tumhari kingdom hai, Mahrukh.", "Udhar Garden of Memories hai, jahan hamari sabse pyaari yaadein saji hain.", "Is taraf cinema hai, aur aage tumhare liye ek khaas gift box. Chalo, pehle garden chalte hain."],
     "cd-gift": ["Yahan tumhare liye ek gift box hai. Iske andar ek cake hai."],
     "cd-candle-intro": ["Sab log tawajjoh dein, please. Ab Mahrukh candles bujhane wali hain. Chaliye, sab mil kar celebrate karte hain!"],
     "cd-hall": ["Cake cutting ka waqt hai. Sab tumhari taraf dekh rahe hain."],
