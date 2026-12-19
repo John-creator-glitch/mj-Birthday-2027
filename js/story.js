@@ -122,7 +122,7 @@
   const VOICE_PRELOAD = [
     "p-start", "cd-host2", "cd-queen", "cd-majesty", "cd-tour",
     "p-invite", "p-hello", "p-hello-after", "p-t0", "p-t1", "p-t2", "p-t3", "p-newyear",
-    "p-chat-01", "p-chat-05", "p-chat-07", "p-fun", "p-a0", "p-a1",
+    "p-chat-01", "p-chat-05", "p-chat-07", "p-fun", "p-fun2", "p-fun3", "p-more1", "p-a0", "p-a1",
     "p-gems", "p-film", "cd-gift", "p-letter", "cd-candle-intro", "p-wish",
     "blown", "cd-hall", "cd-cut", "bw-all", "cd-sky"
   ];
@@ -296,9 +296,9 @@
     { section: "conversations", f: "chat-05", k: "p-chat-05" },
     { section: "conversations", f: "chat-07", k: "p-chat-07" },
     { section: "celebrations", f: "fun1", k: "p-fun" },
-    { section: "celebrations", f: "fun2" },
-    { section: "celebrations", f: "fun3" },
-    { section: "celebrations", f: "more1" },
+    { section: "celebrations", f: "fun2", k: "p-fun2" },
+    { section: "celebrations", f: "fun3", k: "p-fun3" },
+    { section: "celebrations", f: "more1", k: "p-more1" },
     { section: "portraits", f: "ph1", k: "p-a0" },
     { section: "portraits", f: "ph4", k: "p-a1" },
   ];
@@ -337,10 +337,12 @@
       await Promise.all([flyTo(e, t, 1900), walkBoth([t[0] - px * side - Math.sin(zone.ang) * depth, t[2] - pz * side - Math.cos(zone.ang) * depth], [t[0] + px * side - Math.sin(zone.ang) * depth, t[2] + pz * side - Math.cos(zone.ang) * depth])]);
       face(nad, e[0], e[2]); face(mah, (t[0] + nad.root.p[0]) / 2, (t[2] + nad.root.p[2]) / 2);
       if (st.card === "newyear" && typeof NEWYEAR !== "undefined") {
-        await Promise.all([
-          say("p-newyear", { anim: "present" }),
-          card(`<div class="sub">${NEWYEAR.date}</div><h3>${NEWYEAR.title}</h3><div class="poem">${NEWYEAR.lines.map((l) => `<p>${l}</p>`).join("")}</div>`, { ok: "Next memory ▶" }),
-        ]);
+        let nyDone = false;
+        const nyVoice = say("p-newyear", { anim: "present" });
+        const nyCard = card(`<div class="sub">${NEWYEAR.date}</div><h3>${NEWYEAR.title}</h3><div class="poem">${NEWYEAR.lines.map((l) => `<p>${l}</p>`).join("")}</div>`, { ok: "Next memory ▶" })
+          .then(() => { nyDone = true; stopVoice(); });
+        await Promise.race([nyCard, nyVoice.then(() => nyCard)]);
+        if (!nyDone) stopVoice();
         return;
       }
       for (const k of CARDKEY[st.card] || []) await say(k, { anim: "present" });
