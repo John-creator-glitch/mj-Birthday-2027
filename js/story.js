@@ -13,22 +13,22 @@
   const CD = {
     "cd-gate": ["Some days deserve their own little universe."],
     "cd-reveal": ["Welcome to the Celestial Kingdom."],
-    "cd-host2": ["Main Nadab hoon, aur aaj main tumhara host hoon.", "Aaj tum is kingdom ki Queen ho, ye kingdom sirf tumhare liye banaya gaya hai."],
-    "cd-queen": ["Presenting the special person, the Queen of the Celestial Kingdom,", "Mahrukh."],
+    "cd-host2": ["Main Nadab hoon, aur aaj tumhara host hoon.", "Mahrukh, aaj tum is kingdom ki Queen ho, aur ye sab kuch bas tumhare liye sajaya gaya hai."],
+    "cd-queen": ["To pesh hain, is Celestial Kingdom ki sabse khaas shakhsiyat,", "Mahrukh."],
     "cd-majesty": ["Her Majesty, Queen Mahrukh."],
-    "cd-tour": ["Ye tumhari kingdom hai, Mahrukh.", "Udhar Garden of Memories hai, jahan hamari sabse pyaari yaadein saji hain.", "Is taraf cinema hai, aur aage tumhare liye ek khaas gift box. Chalo, pehle garden chalte hain."],
+    "cd-tour": ["Ye tumhara kingdom hai, Mahrukh.", "Us taraf Garden of Memories hai, jahan hamari sabse pyaari yaadein saji hain.", "Idhar cinema hai, aur aage ek chhota sa surprise. Chalo, pehle yaadon ke baghiche mein chalte hain."],
     "cd-gift": ["Yahan tumhare liye ek gift box hai. Iske andar ek cake hai."],
-    "cd-candle-intro": ["Sab log tawajjoh dein, please. Ab Mahrukh candles bujhane wali hain. Chaliye, sab mil kar celebrate karte hain!"],
-    "cd-hall": ["Cake cutting ka waqt hai. Sab tumhari taraf dekh rahe hain."],
+    "cd-candle-intro": ["Sab log zara tawajjoh dein, please. Ab Mahrukh candles bujhane wali hain. Chalo, sab milkar ye pal celebrate karte hain."],
+    "cd-hall": ["Ab waqt hai cake cutting ka. Sab muskurate hue tumhari taraf dekh rahe hain."],
     "cd-cut": ["Happy Birthday, Mahrukh! Sab tumhare liye taaliyan baja rahe hain."],
     "bw-all": [
-      "Mahrukh, aaj tumhara din hai, aur main chahta hoon ke tum aaj ka din dil se mehsoos karo.",
-      "Khuda tumhein hamesha khush rakhe, sehatmand rakhe, aur dil ko sukoon de.",
-      "Tum jo bhi karna chahti ho, us par yaqeen rakho. Himmat rakho, aur aage badhti raho.",
-      "Aane wale saal mein tumhe achhe mauqe milen, achhe log milen, aur woh sab kuch mile jiski tum haqdar ho.",
-      "Ek dost ki taraf se bas itni si dua. Janamdin mubarak, Mahrukh."
+      "Mahrukh, aaj tumhara din hai, aur main sach mein chahta hoon ke tum isey poore dil se mehsoos karo.",
+      "Khuda tumhein hamesha khush rakhe, sehatmand rakhe, aur tumhare dil ko sukoon de.",
+      "Tum jo bhi karna chahti ho, us par bharosa rakho, himmat rakho aur bas aage badhti raho.",
+      "Aane wale saal mein tumhein achhe log milen, achhe mauqe milen, aur woh sab kuch mile jiski tum haqdar ho.",
+      "Bas ek dost ki taraf se itni si dua. Janamdin mubarak, Mahrukh."
     ],
-    "cd-sky": ["Ab ye wish aasman tak ja rahi hai, Mahrukh."],
+    "cd-sky": ["Dekho, ab tumhari ye wish aasman ke sitaron tak ja rahi hai, Mahrukh."],
   };
   const line = (k) => CD[k] || NARR[k] || [k];
   const POSEMAP = { wave: "wave", point: "present", presenter: "present", cheer: "celebrate", heart: "talk", hold: "talk", clap: "celebrate", shrug: "talk", think: "talk", idle: "idle" };
