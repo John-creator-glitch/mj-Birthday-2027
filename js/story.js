@@ -66,7 +66,12 @@
   WORLD.root.add(nad.root); WORLD.root.add(mah.root);
   function place(C, x, y, z, yaw, anim = "idle") { C.root.p = [x, y, z]; C.root.r = [0, yaw, 0]; C.yawT = yaw; C.anim = anim; C.talk = false; C.root.vis = true; }
   function face(C, x, z) { C.yawT = Math.atan2(x - C.root.p[0], z - C.root.p[2]); }
-  const gyHome = (x, z) => z < -1.8 ? .6 : z < -.15 ? .6 - (z + 1.8) / 1.65 * .45 : 0;
+  const gyHome = (x, z) => {
+    if (z <= -1.80) return .73;
+    if (z < .58) return .73 - (z + 1.80) / 2.38 * .64;
+    if (Math.abs(x) < 1.0 && z <= 5.5) return .09;
+    return 0;
+  };
   function walkPath(C, pts, speed, ground) {
     return new Promise((res, rej) => { const w = { C, pts: pts.slice(), speed, ground, res, rej, tok: S.tok, sub: S.sub, isW: true }; C.anim = "walk"; S.walk.push(w); S.pend.push(w); });
   }
@@ -126,6 +131,60 @@
     "p-gems", "p-film", "cd-gift", "p-letter", "cd-candle-intro", "p-wish",
     "blown", "cd-hall", "cd-cut", "bw-all", "cd-sky"
   ];
+  let voiceCtx = null, voiceBus = null;
+  const voiceNodes = new Map();
+  function ensureVoiceBus() {
+    if (voiceCtx) {
+      if (voiceCtx.state === "suspended") voiceCtx.resume().catch(() => {});
+      return voiceBus;
+    }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      voiceCtx = new AC();
+      const lowShelf = voiceCtx.createBiquadFilter();
+      lowShelf.type = "lowshelf";
+      lowShelf.frequency.value = 120;
+      lowShelf.gain.value = 8.0; // Deep warm chest bass
+      const body = voiceCtx.createBiquadFilter();
+      body.type = "peaking";
+      body.frequency.value = 250;
+      body.Q.value = 1.0;
+      body.gain.value = 2.8; // Heartfelt fullness without muddiness
+      const presence = voiceCtx.createBiquadFilter();
+      presence.type = "peaking";
+      presence.frequency.value = 3100;
+      presence.Q.value = 1.2;
+      presence.gain.value = 1.8; // Crisp clarity on consonants
+      const comp = voiceCtx.createDynamicsCompressor();
+      comp.threshold.value = -19;
+      comp.knee.value = 12;
+      comp.ratio.value = 3.5;
+      comp.attack.value = 0.008;
+      comp.release.value = 0.18;
+      const gain = voiceCtx.createGain();
+      gain.gain.value = 1.08;
+      lowShelf.connect(body);
+      body.connect(presence);
+      presence.connect(comp);
+      comp.connect(gain);
+      gain.connect(voiceCtx.destination);
+      voiceBus = lowShelf;
+      return voiceBus;
+    } catch (e) {
+      return null;
+    }
+  }
+  function attachVoiceEQ(key, audioEl) {
+    if (voiceNodes.has(key)) return;
+    const bus = ensureVoiceBus();
+    if (!bus || !voiceCtx) return;
+    try {
+      const src = voiceCtx.createMediaElementSource(audioEl);
+      src.connect(bus);
+      voiceNodes.set(key, src);
+    } catch (e) {}
+  }
   function getVoiceAudio(key) {
     if (!voiceCache[key]) {
       const a = new Audio(`assets/voice/${key}.mp3`);
@@ -154,6 +213,8 @@
     if (typeof CFG !== "undefined" && CFG.recordedVoice && typeof key === "string") {
       return new Promise((res, rej) => {
         const a = getVoiceAudio(key);
+        attachVoiceEQ(key, a);
+        ensureVoiceBus();
         a.currentTime = 0;
         curVoice = a;
         fadeMusic(.08, 300);
@@ -239,7 +300,7 @@
   }
   const sc = [];
   sc.push({ name: "The Star Gate", async run() {
-    place(nad, 0, 0, 3.9, 0); mah.root.vis = false; A.streaks.vis = true; setCam([0, 7.5, 170], [0, 7.5, 90]);
+    place(nad, 0, gyHome(0, 3.9), 3.9, 0); mah.root.vis = false; A.streaks.vis = true; setCam([0, 7.5, 170], [0, 7.5, 90]);
     big("Some days deserve<br><em>their own little universe</em>"); await wait(1100);
     await flyTo([0, 7.5, 54], [0, 7.5, 10], RM ? 500 : 4200, "in"); bigOff(); A.streaks.vis = false; await wait(180);
   } });
@@ -260,13 +321,13 @@
     ]);
   } });
   sc.push({ name: "Mahrukh's Grand Entrance", async run() {
-    place(nad, -1.9, 0, 3.9, .35, "present");
-    mah.root.p = [0, .6, -12]; mah.root.r = [0, 0, 0]; mah.yawT = 0; mah.anim = "idle"; mah.root.vis = false;
+    place(nad, -1.9, gyHome(-1.9, 3.9), 3.9, .35, "present");
+    mah.root.p = [0, gyHome(0, -12), -12]; mah.root.r = [0, 0, 0]; mah.yawT = 0; mah.anim = "idle"; mah.root.vis = false;
     setCam([0, 1.6, 10.5], [0, 2.4, -2]);
     A.door && (A.door.em = 1.6); await wait(450); await say("cd-queen", { anim: "present", keep: true });
-    mah.root.vis = true; sparks(0, .8, -12, 24, { r: 1, h: 1 });
+    mah.root.vis = true; sparks(0, gyHome(0, -12) + .2, -12, 24, { r: 1, h: 1 });
     const cp = fly([{ e: [0, 2.0, 10], t: [0, 2.2, 0] }, { e: [0, 2.8, 12], t: [0, 1.4, 3.6] }, { e: [0, 3.0, 12.6], t: [0, 1.2, 3.9] }], 5200);
-    await walkPath(mah, [[0, -3.5], [0, -1.8], [0, .4], [1.9, 3.9]], 3, gyHome); capOff();
+    await walkPath(mah, [[0, -3.5], [0, -1.8], [0, .58], [1.9, 3.9]], 3, gyHome); capOff();
     mah.yawT = -.35; nad.yawT = .35; mah.anim = "curtsy"; confetti(0, 5, 4, 84); sparks(1.9, 1.3, 3.9, 30); await Promise.all([cp, wait(1800)]);
     mah.anim = "wave"; await say("cd-majesty", { anim: "celebrate" }); A.door && (A.door.em = .9);
   } });
@@ -414,6 +475,8 @@
     let la = null;
     if (typeof CFG !== "undefined" && CFG.recordedVoice && !S.muted) {
       la = getVoiceAudio("p-letter");
+      attachVoiceEQ("p-letter", la);
+      ensureVoiceBus();
       la.currentTime = 0;
       curVoice = la;
       fadeMusic(.08, 350);

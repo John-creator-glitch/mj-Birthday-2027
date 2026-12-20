@@ -82,7 +82,11 @@ function palace(parent) {
   // stepped ivory terraces anchor the silhouette
   box_(P, "#D1C2D8", [0, .15, 0], [14, .4, 8]); box_(P, "#E8DFEA", [0, .42, -.5], [12.4, .28, 6.6]);
   box_(P, PAL.gold, [0, .58, 1.1], [11.2, .08, 3.4], { sp: .7, em: .12 });
-  for (let i = 0; i < 5; i++) box_(P, i % 2 ? "#D8C9E2" : "#F3EDF7", [0, .55 - i * .1, 3.25 + i * .42], [4.6 + i * .55, .14, .46]);
+  for (let i = 0; i < 5; i++) {
+    box_(P, i % 2 ? "#D8C9E2" : "#F3EDF7", [0, .55 - i * .1, 3.25 + i * .42], [4.6 + i * .55, .14, .46]);
+    part(P, "carpet-step", BOX, "#713C5A", [0, .635 - i * .1, 3.25 + i * .42], [1.65, .03, .46], { em: .05, sp: .35 });
+    for (const sx of [-.78, .78]) part(P, "runner-trim-s", BOX, PAL.gold, [sx, .652 - i * .1, 3.25 + i * .42], [.035, .02, .46], { em: .16, sp: .8 });
+  }
   // layered central keep and gold-edged parapet
   box_(P, "#D9CEDF", [0, 2.95, -.6], [8.6, 4.9, 3.8], { sp: .25 });
   box_(P, "#F3EDF7", [0, 3.0, -.62], [8.35, 4.45, 3.62], { sp: .3 });
@@ -149,16 +153,19 @@ function palace(parent) {
   }
   // banners
   for (const bx of [-2.3, 2.3]) { part(P, "ban", PLN, "#6A355E", [bx, 3.0, 1.26], [.7, 2.2, 1], { lit: .35, em: .08 }); part(P, "ban-g", SPH, PAL.gold, [bx, 3.15, 1.3], [.12, .12, .02], { em: .5, sp: .8 }); }
-  // rose runner with paired gold guide-lines toward the birthday hall
-  part(P, "carpet", BOX, "#713C5A", [0, .62, 5.2], [1.65, .04, 9], { em: .05, sp: .35 });
-  for (const sx of [-.78, .78]) part(P, "runner-trim", BOX, PAL.gold, [sx, .65, 5.2], [.035, .025, 9], { em: .16, sp: .8 });
+  // rose runner on upper terrace (stairs & courtyard carry the rest cleanly at ground level)
+  part(P, "carpet", BOX, "#713C5A", [0, .635, 2.16], [1.65, .03, 1.72], { em: .05, sp: .35 });
+  for (const sx of [-.78, .78]) part(P, "runner-trim", BOX, PAL.gold, [sx, .652, 2.16], [.035, .02, 1.72], { em: .16, sp: .8 });
   return P;
 }
 function courtyard(parent) {
   const C = joint(parent, "court", [0, 0, 0]);
-  // royal stone-and-gold walkway connecting fountain and palace
-  box_(C, "#DFD3E8", [0, .03, 5.2], [2.4, .06, 8.6], { sp: .35 });
-  for (const sx of [-1.22, 1.22]) box_(C, PAL.gold, [sx, .05, 5.2], [.08, .05, 8.6], { em: .18, sp: .8 });
+  // royal stone-and-gold walkway connecting fountain and palace stairs
+  box_(C, "#DFD3E8", [0, .03, 5.0], [2.4, .06, 9.0], { sp: .35 });
+  for (const sx of [-1.22, 1.22]) box_(C, PAL.gold, [sx, .05, 5.0], [.08, .05, 9.0], { em: .18, sp: .8 });
+  // courtyard rose runner seated cleanly atop the stone walkway from bottom stair to fountain
+  part(C, "court-carpet", BOX, "#713C5A", [0, .072, 3.04], [1.85, .025, 4.92], { em: .05, sp: .35 });
+  for (const sx of [-.87, .87]) part(C, "court-trim", BOX, PAL.gold, [sx, .086, 3.04], [.04, .018, 4.92], { em: .16, sp: .8 });
   // fountain
   const f = joint(C, "fountain", [0, 0, 6.8]);
   part(f, "b", CY(1.2, 1.35), "#EDE4F5", [0, .22, 0], [1, .44, 1], { sp: .4 }); part(f, "w", CY(1.05, 1.05), PAL.blue, [0, .42, 0], [1, .05, 1], { em: .5, lit: .3 });
