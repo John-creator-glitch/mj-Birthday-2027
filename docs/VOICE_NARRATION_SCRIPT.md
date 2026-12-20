@@ -22,17 +22,17 @@
 - **`p-hello-0.mp3`:** "Har kahani ka ek pehla lafz hota hai."
 - **`p-hello-1.mp3`:** "Hamari kahani ka pehla lafz tha: hello."
 - **`p-t0-0.mp3`:** "UMT. Hum ek doosre ke liye ajnabi the."
-- **`p-t0-1.mp3`:** "Phir ek simple si baat, aur dheere dheere sab kuch badalta gaya."
+- **`p-t0-1.mp3`:** "Phir ek simple si baat, aur ahista ahista sab kuch badalta gaya."
 - **`p-t1-0.mp3`:** "2023. Tumhara pehla birthday, jo hamne saath manaya."
-- **`p-t1-1.mp3`:** "Wo din aaj bhi muskura dene ke liye kaafi hai."
+- **`p-t1-1.mp3`:** "Wo din aaj bhi mery liye muskura dene ke liye kaafi hai."
 
 ---
 
 ## Act 3 — Conversations & Little Moments
 - **`p-chat-01-0.mp3`:** "14 May 2023. Aadhi raat ko hum ek doosre ko legend bana rahe the."
-- **`p-chat-01-1.mp3`:** "One and only piece. Aur jawab: no doubt, master piece."
+- **`p-chat-01-1.mp3`:** "One and only piece. Tumhara jawab: no doubt, master piece."
 - **`p-chat-08-0.mp3`:** "14 July 2023. Tumhari ek khwahish thi, aur main bas dil se yahi chah sakta tha."
-- **`p-chat-08-1.mp3`:** "Maine kaha: Khuda kare zaroor poori ho."
+- **`p-chat-08-1.mp3`:** "Meri khawahish: Khuda kare tumhari har khwahish poori ho."
 - **`p-t2-0.mp3`:** "2024. Doosra celebration. Hansi, khana, aur ek dosti jo mazboot hoti ja rahi thi."
 - **`p-chat-02-0.mp3`:** "Ek raat maine tumhari simplicity ki taareef ki thi."
 - **`p-chat-02-1.mp3`:** "Aur tumhari har tasveer dekh kar mujhe Chutki yaad aa jati thi. Ye hamari ek chhoti si yaad hai."

@@ -9,3 +9,5 @@ production_3d/references/
 *.blend1
 
 backups/
+# Local secrets written by `elevenlabs onboard`
+/.env
