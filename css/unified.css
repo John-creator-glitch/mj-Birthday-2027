@@ -325,3 +325,54 @@ body.garden-active #gardenTabs {
     top: 110px;
   }
 }
+
+/* Nostalgic Memory Wish Jar card */
+.panel.jar-panel {
+  max-width: 470px;
+  background: radial-gradient(circle at 50% 0%, rgba(255, 224, 153, 0.14), rgba(20, 18, 44, 0.94) 60%);
+  border: 1px solid rgba(233, 211, 160, 0.55);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.72), 0 0 46px rgba(255, 213, 138, 0.18);
+  text-align: center;
+}
+.jar-icon {
+  font-size: 46px;
+  line-height: 1;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 0 18px rgba(255, 213, 138, 0.65));
+  animation: jarPulse 2.8s ease-in-out infinite;
+}
+@keyframes jarPulse {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.06); }
+}
+.jar-note {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 19px;
+  line-height: 1.55;
+  color: rgba(243, 237, 247, 0.92);
+  margin: 8px 0 14px;
+}
+.jar-input {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 12px;
+  border: 1px solid rgba(233, 211, 160, 0.42);
+  background: rgba(12, 12, 28, 0.68);
+  color: #FFF8E5;
+  font: 500 16px/1.5 "Cormorant Garamond", Georgia, serif;
+  padding: 12px 14px;
+  resize: none;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.jar-input:focus {
+  border-color: #E9D3A0;
+  box-shadow: 0 0 0 3px rgba(233, 211, 160, 0.18);
+}
+.jar-saved {
+  min-height: 22px;
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: #FFE099;
+  letter-spacing: 0.02em;
+}

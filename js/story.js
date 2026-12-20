@@ -288,6 +288,7 @@
     nad.anim = "idle"; nad.talk = false; nad.root.vis = true;
     mah.anim = "idle"; mah.talk = false; mah.root.vis = false;
     A.cakeT.vis = false; A.cakeT.p = [CG[0], CG[1], CG[2] + 3]; A.cakeT.s = [1, 1, 1]; A.cakeKnife.p = [1.15, 2.72, 0]; A.cakeKnife.r = [0, 0, 0]; A.cakeKnife.vis = false; A.cakeCut.vis = false;
+    if (A.memoryJar) A.memoryJar.vis = false;
     A.lid.p = [0, .9, 0]; A.lid.r = [0, 0, 0]; A.beam.alpha = 0; A.audience.vis = false; A.celebrationScreen.vis = false;
     A.audienceClapping = false;
     $("wishRise").classList.remove("on"); A.streaks.vis = false; WORLD.gems.forEach((g) => g.vis = false); WORLD.frames.forEach((f) => {
@@ -491,16 +492,52 @@
   } });
   sc.push({ name: "The Candle", async run() {
     chip("Make a wish"); scaleAvatars(S.W / S.H < 1.15 ? 1.3 : 1.2); A.cakeT.vis = true; A.cakeCut.vis = false; A.cakeKnife.vis = false; A.audience.vis = true; A.audienceClapping = false; A.celebrationScreen.vis = true; nad.root.vis = true; mah.root.vis = true;
-    place(nad, CG[0] + 3.2, CG[1], CG[2] + 2.6, -.65, "present"); place(mah, CG[0] - 2.7, CG[1], CG[2] + 3, .65); (A.flames || []).forEach((f) => f.vis = true);
-    setCam([CG[0] + 6, CG[1] + 9, CG[2] + 26], [CG[0], CG[1] + 3, CG[2] + 1.5], .9); await flyTo([CG[0] + 1.2, CG[1] + 6, CG[2] + 17.5], [CG[0], CG[1] + 2.5, CG[2] + 1.5], 2200); await say("cd-candle-intro", { anim: "present" }); await say("p-wish", { anim: "talk" });
-    ovShow("wish"); const blown = new Promise((res, rej) => { let accepted = false; const done = () => { if (accepted) return; accepted = true; $("blowbtn").onclick = null; $("micbtn").onclick = null; stopMic(); mah.anim = "blow"; setTimeout(res, 650); }; $("blowbtn").onclick = done; $("micbtn").onclick = () => startMic(done); S.pend.push({ tok: S.tok, sub: S.sub, res, rej: (e) => { stopMic(); rej(e); } }); });
+    if (A.memoryJar) { A.memoryJar.vis = true; A.memoryJar.p = [CG[0] + 2.35, CG[1], CG[2] + 4.1]; }
+    place(nad, CG[0] + 4.3, CG[1], CG[2] + 2.5, -.72, "present"); place(mah, CG[0] - 2.7, CG[1], CG[2] + 3, .65); (A.flames || []).forEach((f) => f.vis = true);
+    setCam([CG[0] + 5.8, CG[1] + 8.6, CG[2] + 25.5], [CG[0] + .4, CG[1] + 2.8, CG[2] + 2.2], .88);
+    await flyTo([CG[0] + 1.0, CG[1] + 5.3, CG[2] + 16.2], [CG[0] + .45, CG[1] + 2.35, CG[2] + 2.5], 2400);
+    await say("cd-candle-intro", { anim: "present" });
+    await say("p-wish", { anim: "talk" });
+    ovShow("wish"); const blown = new Promise((res, rej) => { let accepted = false; const done = () => { if (accepted) return; accepted = true; $("blowbtn").onclick = null; $("micbtn").onclick = null; stopMic(); mah.anim = "blow"; setTimeout(res, 750); }; $("blowbtn").onclick = done; $("micbtn").onclick = () => startMic(done); S.pend.push({ tok: S.tok, sub: S.sub, res, rej: (e) => { stopMic(); rej(e); } }); });
     await blown; ovHide("wish");
-    (A.flames || []).forEach((f) => f.vis = false); A.audienceClapping = true; sparks(CG[0], CG[1] + 3.4, CG[2] + 3, 40, { r: .5, h: .3, col: "#DDD0FF", life: 2 }); confetti(CG[0], CG[1] + 6, CG[2] + 3, 84); nad.anim = "celebrate"; mah.anim = "celebrate"; await wait(800);
-    await say("blown", { anim: "talk", keep: true }); nad.anim = "idle"; mah.anim = "idle";
+    (A.flames || []).forEach((f) => f.vis = false); A.audienceClapping = true;
+    sparks(CG[0], CG[1] + 3.4, CG[2] + 3, 42, { r: .6, h: .35, col: "#FFE5A3", life: 2.4 });
+    // Dreamy fireflies drifting into the glowing Memory Jar
+    setTimeout(() => { sparks(CG[0] + 2.35, CG[1] + 2.1, CG[2] + 4.1, 36, { r: .5, h: .8, col: "#FFD58A", life: 2.6 }); }, 420);
+    confetti(CG[0], CG[1] + 6, CG[2] + 3, 84); nad.anim = "celebrate"; mah.anim = "celebrate"; await wait(1000);
+    await say("blown", { anim: "talk", keep: true });
+    // Nostalgic private Memory Wish Jar card (stored only in her own browser)
+    const prevWish = (() => { try { return localStorage.getItem("mahrukh_wish_jar_2027") || ""; } catch (e) { return ""; } })();
+    await flyTo([CG[0] + 2.35, CG[1] + 4.1, CG[2] + 10.6], [CG[0] + 2.15, CG[1] + 1.95, CG[2] + 4.1], 1600);
+    const el = $("cardp");
+    el.className = "panel jar-panel";
+    el.innerHTML = `<div class="jar-icon" aria-hidden="true">🫙</div>` +
+      `<div class="sub">8 May 2025 · Model Town Park → 9 January 2027</div>` +
+      `<h3>The Memory Jar</h3>` +
+      `<p class="jar-note">Kuch wishes shor nahi machatin — bas chupke se mehfooz rehti hain. Apni wish yahan daal do… <em>sirf tumhe dikhegi.</em></p>` +
+      `<textarea id="jarInput" class="jar-input" rows="3" maxlength="400" placeholder="Apni secret birthday wish yahan likho…">${prevWish.replace(/</g, "&lt;")}</textarea>` +
+      `<div id="jarSaved" class="jar-saved" aria-live="polite"></div>` +
+      `<div class="btns"><button class="main" id="jarSeal">Seal in the Jar ✨</button><button id="jarSkip">Continue to cake</button></div>`;
+    ovShow("card");
+    await new Promise((res, rej) => {
+      const cleanup = () => { $("jarSeal").onclick = null; $("jarSkip").onclick = null; };
+      $("jarSeal").onclick = () => {
+        const val = ($("jarInput").value || "").trim();
+        try { if (val) localStorage.setItem("mahrukh_wish_jar_2027", val); } catch (e) {}
+        sparks(CG[0] + 2.35, CG[1] + 2.3, CG[2] + 4.1, 48, { r: .65, h: 1.0, col: "#FFD58A", life: 2.8 });
+        if (A.jarGlow) A.jarGlow.base = .42;
+        $("jarSaved").textContent = val ? "Tumhari wish jar mein mehfooz ho gayi ✨" : "Jar glowing & ready — Khuda tumhari har dua qubool kare.";
+        setTimeout(() => { cleanup(); ovHide("card"); res(); }, 1350);
+      };
+      $("jarSkip").onclick = () => { cleanup(); ovHide("card"); res(); };
+      S.pend.push({ tok: S.tok, sub: S.sub, res, rej: (e) => { cleanup(); ovHide("card"); rej(e); } });
+    });
+    nad.anim = "idle"; mah.anim = "idle";
   } });
   sc.push({ name: "Cake Cutting", async run() {
     chip("Cake Cutting"); scaleAvatars(S.W / S.H < 1.15 ? 1.3 : 1.2); A.cakeT.p = [CG[0], CG[1], CG[2] + 3]; A.cakeT.s = [1, 1, 1]; A.cakeT.vis = true; A.cakeCut.vis = false; A.cakeKnife.vis = false; A.audience.vis = true; A.celebrationScreen.vis = true; nad.root.vis = true; mah.root.vis = true;
-    place(nad, CG[0] + 3.2, CG[1], CG[2] + 2.6, -.65, "present"); place(mah, CG[0] - 2.7, CG[1], CG[2] + 3, .65); setCam([CG[0] + 6, CG[1] + 9, CG[2] + 26], [CG[0], CG[1] + 3, CG[2] + 1.5], .9);
+    if (A.memoryJar) { A.memoryJar.vis = true; A.memoryJar.p = [CG[0] + 2.35, CG[1], CG[2] + 4.1]; }
+    place(nad, CG[0] + 4.3, CG[1], CG[2] + 2.5, -.72, "present"); place(mah, CG[0] - 2.7, CG[1], CG[2] + 3, .65); setCam([CG[0] + 6, CG[1] + 9, CG[2] + 26], [CG[0], CG[1] + 3, CG[2] + 1.5], .9);
     sparks(CG[0], CG[1] + 1.5, CG[2] + 3, 28, { r: 5, h: 2 }); const cp = flyTo([CG[0] + 1.2, CG[1] + 6, CG[2] + 17.5], [CG[0], CG[1] + 2.5, CG[2] + 1.5], 3000); await say("cd-hall", { anim: "present" });
     $("gnav").classList.remove("hide"); $("gprev").classList.add("hide"); $("gnext").textContent = "Cut the cake 🎂"; S.pick = "cake";
     await waitBtn("gnext"); S.pick = null; hint(""); $("gnav").classList.add("hide");

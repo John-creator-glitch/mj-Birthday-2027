@@ -304,6 +304,39 @@ function cakeTable(parent) {
   for (let i = 0; i < 10; i++) lantern(T, Math.cos(i / 10 * 6.283) * 4.6, 2.4 + (i % 3) * .5, Math.sin(i / 10 * 6.283) * 4.6, .9);
   return T;
 }
+function buildMemoryJar(parent, pos) {
+  const J = joint(parent, "memoryJar", pos.slice());
+  J.vis = false;
+  WORLD.A.memoryJar = J;
+  // Ivory & gold pedestal matching the celebration hall
+  part(J, "jped", CY(.72, .88), "#EDE4F5", [0, .58, 0], [1, 1.16, 1], { sp: .45 });
+  part(J, "jring", CY(.82, .82), PAL.gold, [0, 1.18, 0], [1, .07, 1], { sp: .85, em: .22 });
+  // Soft warm glass base
+  part(J, "jbase", CY(.46, .48), "#FFE8BA", [0, 1.24, 0], [1, .06, 1], { sp: .7, em: .35 });
+  // Translucent glowing glass jar body
+  part(J, "jglass", CY(.52, .50), "#E9E0FF", [0, 1.88, 0], [1, 1.24, 1], { alpha: .28, sp: .95, em: .22 });
+  // Tapered glass neck + gold collar & lid
+  part(J, "jneck", CY(.38, .48), "#F4EEFF", [0, 2.58, 0], [1, .22, 1], { alpha: .34, sp: .9, em: .2 });
+  part(J, "jlid", CY(.44, .44), PAL.gold, [0, 2.74, 0], [1, .16, 1], { sp: .9, em: .32 });
+  part(J, "jknob", SPH, "#FFF4D6", [0, 2.90, 0], [.13, .11, .13], { em: .95, sp: .9 });
+  // Floating golden folded memory notes & fireflies inside the jar
+  const noteCols = ["#FFE099", "#F3C9D6", "#FFF4D6", "#D7C5FF", "#FFD27A", "#FFFFFF"];
+  for (let i = 0; i < 6; i++) {
+    const a = i / 6 * 6.283;
+    const ny = 1.48 + (i % 3) * .30;
+    const n = part(J, "jnote", BOX, noteCols[i], [Math.cos(a) * .22, ny, Math.sin(a) * .22], [.16, .09, .11], {
+      r: [.3 * (i % 2 ? 1 : -1), a, .25], em: .85, lit: .15
+    });
+    n.base = ny; n.ph = i * 1.1; n.fl = 1; WORLD.flick.push(n);
+  }
+  // Dreamy golden inner & outer halo
+  const jg = part(J, "jglow", SPH, "#FFD58A", [0, 1.9, 0], [.92, 1.15, .92], { add: true, alpha: .24 });
+  jg.base = .24; WORLD.glow.push(jg);
+  const jg2 = part(J, "jglow2", SPH, "#F3C9D6", [0, 1.9, 0], [1.45, 1.65, 1.45], { add: true, alpha: .12 });
+  jg2.base = .12; WORLD.glow.push(jg2);
+  WORLD.A.jarGlow = jg;
+  return J;
+}
 function celebrationStage(parent) {
   const screenSet = joint(parent, "birthday-screen-set", [0, 0, 0]); screenSet.vis = false; WORLD.A.celebrationScreen = screenSet;
   const screen = part(screenSet, "birthday-screen", BOX, "#FFFFFF", [0, 7.6, -14], [12, 6.75, .12], { sp: .4 }); screen.tex = makeBirthdayScreen();
@@ -369,6 +402,7 @@ function buildWorld() {
   const celebrationIsland = island(R, celebrationC[0], celebrationC[1], celebrationC[2], 14, { amp: .1 });
   waterfall(celebrationIsland, 0, -.2, 13, 0, 3, 8);
   celebrationStage(celebrationIsland);
+  buildMemoryJar(R, [celebrationC[0] + 2.35, celebrationC[1], celebrationC[2] + 3.9]);
   // little islands
   [[-18, 9, 26, 3.2], [18, 10, -34, 4], [-10, -9, -32, 4.2], [42, 7, 14, 3], [-44, 6, 32, 3.2], [12, -14, 10, 3], [-26, 14, -30, 2.6], [50, -4, -6, 3]].forEach(([x, y, z, r]) => {
     const I = island(R, x, y, z, r); if (r > 2.8) tree(I, 0, 0, 1.5 + rnd(), rnd() < .5 ? PAL.pink : "#C9B6F2"); flowers(I, 0, 0, r * .8, 14); if (r > 3.8) lantern(I, r * .5, 2.4, 0); if (r > 3) waterfall(I, 0, -.2, r * .96, 0, r * .5, 8);
