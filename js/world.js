@@ -228,7 +228,7 @@ function memoryList() {
   CHATS.forEach((c) => { byId["chat-" + c.id] = { id: "chat-" + c.id, src: c.src, cap: c.cap.replace(/<br>/g, "  "), sub: c.date, tall: true }; });
   FUNLAND.forEach((p, i) => { byId["fun" + (i + 1)] = { id: "fun" + (i + 1), src: p.src, cap: p.cap, sub: "October" }; });
   PHOTOS.forEach((p, i) => { byId["ph" + (i + 1)] = { id: "ph" + (i + 1), src: p.src, cap: p.cap, sub: "" }; });
-  const order = ["t0", "t1", "chat-01", "chat-08", "t2", "chat-02", "chat-03", "chat-04", "t3", "chat-05", "fun1", "fun2", "fun3", "chat-07"].concat(PHOTOS.map((_, i) => "ph" + (i + 1)));
+  const order = ["t0", "t1", "chat-01", "chat-08", "t2", "chat-02", "chat-03", "chat-04", "t3", "t4", "chat-05", "fun1", "fun2", "fun3", "chat-07"].concat(PHOTOS.map((_, i) => "ph" + (i + 1)));
   const out = order.filter((k) => byId[k]).map((k) => byId[k]);
   (typeof MORE !== "undefined" ? MORE : []).forEach((m, i) => out.push({ id: "more" + (i + 1), src: m.src, cap: m.cap || "", sub: m.sub || "", tall: !!m.tall }));
   return out;

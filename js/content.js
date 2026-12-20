@@ -93,7 +93,7 @@ const TIMELINE = [
   ["2023", "First birthday together", "The first time I celebrated your day. One of my happiest memories.", "2023-first-birthday.jpg"],
   ["2024", "Second celebration", "Laughter, food, and a friendship that felt solid.", "2024-second-birthday.jpg"],
   ["2025", "Cake & candles", "Another year, another cake. And hope that the door of friendship stays open.", "2025-cake.jpg"],
-  ["2026", "Emporium celebration", "Emporium Fun Land, laughter, rides, and another unforgettable birthday together.", "2026-emporium.jpg"],
+  ["2026", "Emporium celebration", "Flowers, coffee, gajras, and laughter at Emporium. Thora mushkil tha manage karna, par best hua sab kuch.", "2026-emporium.jpg"],
 ].map(([y, t, x, f]) => ({ y, t, x, src: "assets/images/timeline/" + f }));
 
 // Fun Land page
@@ -204,7 +204,7 @@ const NARR = {
   "p-chat-03": ["Kabhi kabhi hum aise baat karte the jaise sari duniya ka bojh humne utha rakha ho.", "Aur phir hum dono hans padte."],
   "p-chat-04": ["Aur ye award. Best larka in female version.", "Winner: Muhammad Mahrukh. Taaliyan, please."],
   "p-t3": ["2025. Ek aur birthday, ek aur cake, aur candles ki roshni.", "Dil se bas ek hi dua thi: ye dosti yoon hi qaim rahe."],
-  "p-t4": ["2026. Emporium Fun Land mein tumhara birthday celebration.", "Hansi, rides, aur ek aur yaadgaar din jo hamesha saath rahega."],
+  "p-t4": ["2026. Emporium mein tumhara birthday celebration, Mahrukh. Phool, coffee, gajray, aur wo poora din.", "Sach kahoon to ye wala manage karna thora mushkil tha… par best hua sab kuch. Aur aaj bhi ye yaad dil ko bohat sukoon deti hai."],
   "p-chat-05": ["5 May 2025. “Dil pe na lena, mazaak tha.”", "Hamari baatein aksar yahin se shuru hoti thin. Mazaak se."],
   "p-m-jar": ["8 May 2025. Model Town ka park.", "Wahan humne ek memory jar banaya, taake kuch lamhe hamesha mehfooz rahein."],
   "p-m-day": ["Usi din ek mission aur tha: park mein washroom dhoondna.", "Bohot mushkil se mila… aur baad mein pata chala ke wo to men’s washroom tha.", "Phir hum saath museum bhi ghoome. Wo poora din ek film jaisa tha."],
