@@ -164,115 +164,195 @@ body {
   z-index: 120;
 }
 
-/* Full-screen cinematic premiere opening — covers the entire viewport like a movie theater */
+/* Full-screen cinematic premiere opening — movie-theater atmosphere + mobile-safe 100dvh */
 #premiere {
-  padding: clamp(10px, 2vh, 22px) clamp(16px, 3vw, 44px) clamp(14px, 2.4vh, 26px);
-  gap: clamp(8px, 1.4vh, 14px);
+  min-height: 100dvh;
+  height: 100dvh;
+  padding: clamp(12px, 2.2vh, 26px) clamp(14px, 3vw, 44px) clamp(16px, 2.6vh, 30px);
+  gap: clamp(10px, 1.6vh, 18px);
   grid-template-rows: auto minmax(0, 1fr) auto;
   background:
-    radial-gradient(ellipse 85% 65% at 50% 42%, rgba(92, 54, 128, 0.38) 0%, rgba(18, 12, 34, 0.88) 58%, rgba(6, 5, 16, 0.98) 100%),
+    radial-gradient(ellipse 75% 58% at 50% 42%, rgba(120, 72, 165, 0.36) 0%, rgba(22, 14, 42, 0.86) 56%, rgba(5, 4, 14, 0.99) 100%),
     url("../assets/images/posters/Mahrukh_Celestial_Princess_Documentary_Cover.png") center / cover no-repeat;
-  background-color: #070512;
-  overflow: auto;
+  background-color: #060411;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
 }
 #premiere::before {
-  inset: clamp(10px, 1.5vw, 20px);
-  border: 1px solid rgba(213, 180, 107, 0.28);
-  border-radius: 22px;
-  background: radial-gradient(circle at 50% 50%, transparent 45%, rgba(6, 5, 16, 0.55) 100%);
-  backdrop-filter: blur(18px) saturate(1.15);
-  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  inset: clamp(8px, 1.4vw, 20px);
+  border: 1px solid rgba(233, 211, 160, 0.32);
+  border-radius: clamp(14px, 2vw, 24px);
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(233, 211, 160, 0.14), transparent 70%),
+    radial-gradient(circle at 50% 50%, transparent 40%, rgba(4, 3, 12, 0.62) 100%);
+  backdrop-filter: blur(20px) saturate(1.18);
+  -webkit-backdrop-filter: blur(20px) saturate(1.18);
   box-shadow:
-    inset 0 0 120px rgba(185, 166, 232, 0.12),
-    inset 0 0 0 1px rgba(255, 244, 214, 0.06);
+    inset 0 0 130px rgba(185, 166, 232, 0.14),
+    inset 0 0 0 1px rgba(255, 244, 214, 0.08),
+    0 0 80px rgba(0, 0, 0, 0.6);
+  animation: premiereHalo 9s ease-in-out infinite alternate;
 }
 #premiere::after {
-  opacity: 0.65;
+  opacity: 0.78;
   background-image:
     radial-gradient(1.5px 1.5px at 8% 18%, #fff 98%, transparent),
-    radial-gradient(2px 2px at 18% 72%, #E9D3A0 98%, transparent),
+    radial-gradient(2.2px 2.2px at 18% 72%, #E9D3A0 98%, transparent),
     radial-gradient(1px 1px at 31% 12%, #fff 98%, transparent),
     radial-gradient(2px 2px at 44% 86%, #F3C9D6 98%, transparent),
-    radial-gradient(1.5px 1.5px at 62% 19%, #E9D3A0 98%, transparent),
+    radial-gradient(1.6px 1.6px at 62% 19%, #E9D3A0 98%, transparent),
     radial-gradient(1.5px 1.5px at 78% 74%, #fff 98%, transparent),
-    radial-gradient(2px 2px at 92% 31%, #E9D3A0 98%, transparent),
-    radial-gradient(1.5px 1.5px at 85% 88%, #F3C9D6 98%, transparent),
+    radial-gradient(2.2px 2.2px at 92% 31%, #E9D3A0 98%, transparent),
+    radial-gradient(1.6px 1.6px at 85% 88%, #F3C9D6 98%, transparent),
     radial-gradient(1px 1px at 51% 6%, #fff 98%, transparent),
-    radial-gradient(1.5px 1.5px at 12% 48%, #E9D3A0 98%, transparent);
+    radial-gradient(1.8px 1.8px at 12% 48%, #E9D3A0 98%, transparent),
+    radial-gradient(1.4px 1.4px at 71% 42%, #FFF4D6 98%, transparent),
+    radial-gradient(1.8px 1.8px at 26% 36%, #F3C9D6 98%, transparent);
+  animation: starTwinkle 6.5s ease-in-out infinite alternate;
+}
+@keyframes premiereHalo {
+  0% { box-shadow: inset 0 0 110px rgba(185, 166, 232, 0.10), inset 0 0 0 1px rgba(255, 244, 214, 0.06); }
+  100% { box-shadow: inset 0 0 160px rgba(233, 211, 160, 0.14), inset 0 0 0 1px rgba(255, 244, 214, 0.14); }
+}
+@keyframes starTwinkle {
+  0% { opacity: 0.52; transform: translateY(0); }
+  100% { opacity: 0.92; transform: translateY(-4px); }
 }
 .premiere-copy {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: 3px;
+  text-align: center;
+  animation: premiereRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes premiereRise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 .premiere-copy .k {
   margin: 0;
-  font-size: clamp(10px, 1.05vw, 12px);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(9.5px, 1.05vw, 12px);
   letter-spacing: 0.34em;
   color: #E9D3A0;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+}
+.premiere-copy .k::before,
+.premiere-copy .k::after {
+  content: "";
+  width: clamp(22px, 4vw, 56px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(233, 211, 160, 0.72), transparent);
 }
 .premiere-copy h1 {
-  font-size: clamp(40px, 6.2vw, 84px);
-  line-height: 0.92;
-  letter-spacing: 0.08em;
-  background: linear-gradient(180deg, #FFFDF8 0%, #F5E6C2 48%, #C9A24E 100%);
+  font-size: clamp(34px, 6.2vw, 86px);
+  line-height: 0.94;
+  letter-spacing: 0.10em;
+  background: linear-gradient(180deg, #FFFDF8 0%, #F7E8C5 44%, #D2A852 78%, #FFF2D0 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 6px 26px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 32px rgba(213, 180, 107, 0.28));
+  filter: drop-shadow(0 8px 28px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 36px rgba(213, 180, 107, 0.32));
 }
 .premiere-sub {
   margin: 2px 0 0;
-  font-size: clamp(16px, 2.2vw, 24px);
-  color: #DFCDEF;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+  font-size: clamp(16px, 2.2vw, 25px);
+  font-style: italic;
+  color: #E6D8F2;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.88);
 }
 .premiere-date {
   margin: 4px 0 0;
-  font-size: clamp(9.5px, 0.95vw, 11px);
-  letter-spacing: 0.26em;
-  color: rgba(233, 211, 160, 0.92);
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+  font-size: clamp(9px, 0.95vw, 11px);
+  letter-spacing: 0.28em;
+  color: rgba(233, 211, 160, 0.94);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.92);
 }
 #premiereVideo {
-  width: min(1160px, 92vw);
-  max-height: 61vh;
+  width: min(1140px, 92vw);
+  max-height: 60dvh;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-radius: 16px;
-  border: 1px solid rgba(233, 211, 160, 0.62);
+  border-radius: clamp(12px, 1.4vw, 18px);
+  border: 1px solid rgba(233, 211, 160, 0.68);
   box-shadow:
-    0 0 0 1px rgba(255, 244, 214, 0.14),
-    0 0 0 8px rgba(213, 180, 107, 0.07),
-    0 32px 96px rgba(0, 0, 0, 0.88),
-    0 0 90px rgba(185, 166, 232, 0.26);
+    0 0 0 1px rgba(255, 244, 214, 0.18),
+    0 0 0 8px rgba(213, 180, 107, 0.08),
+    0 34px 100px rgba(0, 0, 0, 0.92),
+    0 0 110px rgba(185, 166, 232, 0.28);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  animation: premiereRise 1.05s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+#premiereVideo:hover {
+  box-shadow:
+    0 0 0 1px rgba(255, 244, 214, 0.28),
+    0 0 0 10px rgba(213, 180, 107, 0.12),
+    0 38px 110px rgba(0, 0, 0, 0.94),
+    0 0 130px rgba(233, 211, 160, 0.24);
 }
 .premiere-actions {
   gap: 14px;
   align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: premiereRise 1.15s 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 #watchDocumentary {
-  padding: 13px 30px;
+  position: relative;
+  overflow: hidden;
+  padding: 14px 32px;
   font-size: 15.5px;
   font-weight: 700;
   letter-spacing: 0.03em;
   background: linear-gradient(145deg, #FCEAC0 0%, #D5B46B 52%, #B98E3E 100%);
-  box-shadow: 0 10px 30px rgba(213, 180, 107, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  box-shadow: 0 12px 34px rgba(213, 180, 107, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.62);
   transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+#watchDocumentary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.45) 50%, transparent 75%);
+  transform: translateX(-120%);
+  animation: btnSheen 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes btnSheen {
+  0%, 60% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
 }
 #watchDocumentary:hover,
 #watchDocumentary:focus-visible {
   transform: translateY(-2px);
-  box-shadow: 0 14px 36px rgba(213, 180, 107, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  box-shadow: 0 16px 40px rgba(213, 180, 107, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.78);
 }
 #skipPremiere {
-  padding: 13px 26px;
+  padding: 14px 28px;
   font-size: 15px;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(233, 211, 160, 0.48);
+  background: rgba(20, 16, 40, 0.58);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+#skipPremiere:hover,
+#skipPremiere:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(233, 211, 160, 0.85);
+  background: rgba(42, 30, 74, 0.72);
+}
+
+/* Ensure all modals stay cleanly scrollable on short mobile screens */
+.ov .panel {
+  max-height: 92dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* Offset 3D Kingdom top HUD elements below #worldNav so buttons never hide behind it */
@@ -323,6 +403,61 @@ body.garden-active #gardenTabs {
   }
   #hint {
     top: 110px;
+  }
+  #premiere {
+    padding: 16px 14px 24px;
+    gap: 14px;
+    align-content: center;
+  }
+  #premiereVideo {
+    width: 94vw;
+    max-height: 46dvh;
+  }
+  .premiere-copy .k {
+    letter-spacing: 0.22em;
+    gap: 6px;
+  }
+  .premiere-copy .k::before,
+  .premiere-copy .k::after {
+    width: 18px;
+  }
+  .premiere-actions {
+    width: 100%;
+    flex-direction: column;
+    gap: 10px;
+  }
+  #watchDocumentary,
+  #skipPremiere {
+    width: min(320px, 90vw);
+    justify-content: center;
+    min-height: 48px;
+  }
+  #cap {
+    bottom: 76px;
+    max-width: 94vw;
+    font-size: 14.5px;
+    padding: 10px 14px;
+  }
+  #dock {
+    bottom: 10px;
+    max-width: 96vw;
+    gap: 4px;
+    padding: 5px 8px;
+  }
+  #dock .lbl {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #premiere::before,
+  #premiere::after,
+  .premiere-copy,
+  #premiereVideo,
+  .premiere-actions,
+  #watchDocumentary::after,
+  .jar-icon {
+    animation: none !important;
   }
 }
 
