@@ -363,7 +363,7 @@
     { section: "celebrations", f: "fun3", k: "p-fun3" },
     { section: "celebrations", f: "more1", k: "p-more1" },
     { section: "portraits", f: "ph1", k: "p-a0" },
-    { section: "portraits", f: "ph4", k: "p-a1" },
+    { section: "portraits", f: "ph9", k: "p-a1" },
   ];
   const CARDKEY = { hello: ["p-hello", "p-hello-after"], newyear: ["p-newyear"] };
   function activateGardenSection(zone) {

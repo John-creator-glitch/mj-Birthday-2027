@@ -245,11 +245,11 @@ function buildGarden(G) {
     const rows = Math.ceil(items.length / 5);
     items.forEach((d, i) => {
       const row = Math.floor(i / 5), rowCount = Math.min(5, items.length - row * 5), col = i % 5;
-      const tangent = (zone.id === "beginning" ? -1 : 1) * (col - (rowCount - 1) / 2) * 3.2, radial = (row - (rows - 1) / 2) * 2.5;
+      const tangent = (zone.id === "beginning" ? -1 : 1) * (col - (rowCount - 1) / 2) * 3.2 + (rows > 1 && row === 1 ? 1.55 : 0), radial = (row - (rows - 1) / 2) * 2.9;
       const ux = Math.sin(zone.ang), uz = Math.cos(zone.ang), px = uz, pz = -ux;
       const pos = [zone.center[0] + px * tangent + ux * radial, zone.center[1] + pz * tangent + uz * radial];
       d.section = zone.id; d.accent = zone.accent; d.ang = zone.ang;
-      frameAt(G, d, pos, zone.ang, 1.95, frameIndex++);
+      frameAt(G, d, pos, zone.ang, rows > 1 && row === 1 ? 2.55 : 1.95, frameIndex++);
     });
   });
   WORLD.A.memoryZones = MEMORY_ZONES;
