@@ -206,7 +206,7 @@ function frameAt(parent, def, pos, ang, y, i) {
   loadTex(def.src, 512).then(t => {
     if (!t) { g.vis = false; g.missing = true; return; }
     pic.tex = t.tex; pic.vis = g.sectionVisible; pic2.tex = t.tex; pic2.vis = g.sectionVisible; const ar = t.w / t.h; const bh = def.tall ? 2.5 : 1.7; let pw, ph; if (ar >= 1) { pw = bh; ph = bh / ar; } else { ph = bh; pw = bh * ar; }
-    pic.s = [pw, ph, 1]; pic2.s = [pw, ph, 1]; rim.s = [pw + .2, ph + .2, .06]; back.s = [pw + .1, ph + .1, .04]; halo.s = [pw * 1.5, ph * 1.5, .1]; g.pw = pw; g.ph_ = ph; post.s = [1, y - ph / 2 + .05, 1]; post.p = [0, -ph / 2 - (y - ph / 2) / 2, -.05];
+    pic.s = [pw, ph, 1]; pic2.s = [pw, ph, 1]; rim.s = [pw + .2, ph + .2, .06]; back.s = [pw + .1, ph + .1, .04]; halo.s = [pw * 1.12, ph * 1.12, .1]; g.pw = pw; g.ph_ = ph; post.s = [1, y - ph / 2 + .05, 1]; post.p = [0, -ph / 2 - (y - ph / 2) / 2, -.05];
   });
   WORLD.frames.push(g); return g;
 }
@@ -245,7 +245,7 @@ function buildGarden(G) {
     const rows = Math.ceil(items.length / 5);
     items.forEach((d, i) => {
       const row = Math.floor(i / 5), rowCount = Math.min(5, items.length - row * 5), col = i % 5;
-      const tangent = (col - (rowCount - 1) / 2) * 3.2, radial = (row - (rows - 1) / 2) * 2.5;
+      const tangent = (zone.id === "beginning" ? -1 : 1) * (col - (rowCount - 1) / 2) * 3.2, radial = (row - (rows - 1) / 2) * 2.5;
       const ux = Math.sin(zone.ang), uz = Math.cos(zone.ang), px = uz, pz = -ux;
       const pos = [zone.center[0] + px * tangent + ux * radial, zone.center[1] + pz * tangent + uz * radial];
       d.section = zone.id; d.accent = zone.accent; d.ang = zone.ang;

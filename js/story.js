@@ -371,7 +371,7 @@
     WORLD.frames.forEach((f) => {
       const active = f.def.section === zone.id && !f.missing;
       f.sectionVisible = active; f.rim.vis = active; f.back.vis = active; f.post.vis = active;
-      f.pic.vis = active && !!f.pic.tex; f.pic2.vis = active && !!f.pic2.tex; f.halo.vis = active; f.halo.alpha = active ? .1 : 0;
+      f.pic.vis = active && !!f.pic.tex; f.pic2.vis = active && !!f.pic2.tex; f.halo.vis = active; f.halo.alpha = 0;
     });
     $("gardenTabs").querySelectorAll("[data-section]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.section === zone.id)));
     chip(zone.title);
@@ -411,7 +411,7 @@
       return;
     }
     const f = frameOf(st.f); if (!f || f.missing) return;
-    WORLD.frames.forEach((q) => q.halo.alpha = q === f ? .32 : q.def.section === st.section ? .1 : 0);
+    WORLD.frames.forEach((q) => q.halo.alpha = q === f ? .16 : 0);
     const P = galleryPose(f); await Promise.all([flyTo(P.e, P.t, S.galI === 0 ? 2500 : 2100), walkBoth(P.n, P.m)]);
     face(nad, P.e[0], P.e[2]); face(mah, P.e[0], P.e[2]);
     if (st.k) await say(st.k, { anim: "present" });
