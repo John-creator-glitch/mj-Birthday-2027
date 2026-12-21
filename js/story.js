@@ -491,7 +491,7 @@
       la.play().catch(() => {});
     }
     try {
-      await card(`<div class="sub">A letter</div>` + LETTER.map((t) => `<p>${t}</p>`).join(""), { cls: "letter", ok: "Continue to the wish" });
+      await card(`<div class="letter-seal" aria-hidden="true">✦</div><div class="sub">A Keepsake Letter · For Mahrukh</div><h3>From the Heart</h3>` + LETTER.map((t) => `<p>${t}</p>`).join(""), { cls: "letter", ok: "Continue to the wish" });
     } finally {
       if (la) { try { la.pause(); } catch (_) {} if (curVoice === la) curVoice = null; if (!S.muted) fadeMusic(.32, 450); }
     }

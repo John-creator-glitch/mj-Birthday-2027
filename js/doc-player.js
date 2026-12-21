@@ -1,111 +1,129 @@
 "use strict";
 /* Interactive HD Documentary Screening Engine — "WHO IS MAHRUKH?"
-   Syncs real video clips, full-resolution photos, Ken Burns motion, chapter lower-thirds,
-   word-for-word subtitles, deep-bass narration (doc-who-is-mahrukh.mp3), and soft music bed. */
+   Every photo, real video clip, caption, chapter lower-third, deep-bass narration,
+   and dedicated felt-piano + cello score are matched 1-to-1. */
 (function () {
   const BEATS = [
     {
-      at: 0.0, end: 0.06, type: "img",
+      at: 0.00, end: 0.08, type: "img",
       src: "assets/images/posters/Mahrukh_Celestial_Princess_Documentary_Cover.png",
       chap: "CELESTIAL CINEMA · ORIGINAL DOCUMENTARY",
       title: "WHO IS MAHRUKH?",
-      sub: "Log aksar birthdays par sirf tareefein likhte hain. Main aaj kuch alag karna chahta hoon.",
+      sub: "Log aksar birthdays par sirf tareefein likhte hain, par aaj main kuch alag kehna chahta hoon.",
       kb: "zoom-in",
     },
     {
-      at: 0.06, end: 0.13, type: "img",
-      src: "assets/images/timeline/2022-umt.jpg",
+      at: 0.08, end: 0.14, type: "img",
+      src: "assets/images/photos/photo-01.jpg",
       chap: "COLD OPEN",
       sub: "Aaj main aapko milwana chahta hoon… asli Mahrukh se.",
-      kb: "pan-right",
-    },
-    {
-      at: 0.13, end: 0.20, type: "img",
-      src: "assets/images/photos/photo-01.jpg",
-      chap: "CHAPTER 01 · SIMPLICITY",
-      sub: "Mahrukh koi dikhawa nahi karti. Bilkul simple hai, aur jo dil mein hota hai wahi chehre par hota hai.",
       kb: "zoom-out",
       portrait: true,
     },
     {
-      at: 0.20, end: 0.26, type: "img",
+      at: 0.14, end: 0.21, type: "img",
+      src: "assets/images/timeline/2022-umt.jpg",
+      chap: "CHAPTER 01 · SIMPLICITY",
+      sub: "Mahrukh koi dikhawa nahi karti. Wo bilkul simple hai, aur jo dil mein hota hai wahi chehre par jhalakta hai.",
+      kb: "pan-right",
+      portrait: true,
+    },
+    {
+      at: 0.21, end: 0.28, type: "img",
       src: "assets/images/photos/photo-02.jpg",
       chap: "CHAPTER 01 · SIMPLICITY",
-      sub: "Na koi acting, na koi jhooti muskaan.",
+      sub: "Na koi banawat, na koi jhooti muskaan.",
       kb: "zoom-in",
       portrait: true,
     },
     {
-      at: 0.26, end: 0.34, type: "img",
+      at: 0.28, end: 0.36, type: "img",
       src: "assets/images/chats/chat-03.jpg",
       chap: "CHAPTER 02 · THE REAL SIDE",
-      sub: "Ab zara sach baat bhi sun lein. Mahrukh itni aasani se khush nahi hoti — har cheez mein koi kami dhoondh leti hai.",
+      sub: "Ab zara asli aur mazedar sach bhi sun lein. Mahrukh itni aasani se khush nahi hoti — har cheez mein kami dhoondh leti hai.",
       kb: "pan-up",
       portrait: true,
     },
     {
-      at: 0.34, end: 0.42, type: "img",
+      at: 0.36, end: 0.44, type: "img",
       src: "assets/images/chats/chat-05.jpg",
       chap: "CHAPTER 02 · THE REAL SIDE",
-      sub: "Aur gussa? Wo to bilkul naak par rakha hota hai!",
+      sub: "Aur uska gussa? Wo to bilkul naak par rakha hota hai!",
       kb: "zoom-in",
       portrait: true,
     },
     {
-      at: 0.42, end: 0.50, type: "img",
-      src: "assets/images/timeline/2024-second-birthday.jpg",
+      at: 0.44, end: 0.51, type: "img",
+      src: "assets/images/photos/photo-07.jpg",
       chap: "CHAPTER 02 · THE REAL SIDE",
-      sub: "Kabhi lagta hai Mahrukh ke mood se bachna zyada mushkil hai. Aur sach kahoon to, sab se zyada tang bhi yehi karti hai.",
+      sub: "Kabhi lagta hai kisi badi mushkil se nahi, Mahrukh ke mood se bachna zyada mushkil hai. Aur sab se zyada tang bhi yehi karti hai.",
       kb: "pan-left",
       portrait: true,
     },
     {
-      at: 0.50, end: 0.60, type: "video",
+      at: 0.51, end: 0.60, type: "video",
       src: "assets/video/funland-highlights.mp4",
       chap: "CHAPTER 03 · THE REAL HEART",
-      sub: "Lekin in saari shikayaton ke peeche ek bahut hi accha insaan hai.",
+      sub: "Lekin in saari nok-jhok ke peeche ek bahut hi saccha aur accha insaan hai.",
     },
     {
-      at: 0.60, end: 0.69, type: "video",
+      at: 0.60, end: 0.67, type: "video",
       src: "assets/video/outing-6-may-2026.mp4",
       chap: "CHAPTER 03 · THE REAL HEART",
-      sub: "Wo dosti nibhana jaanti hai, bina shor machaye.",
+      sub: "Wo dosti nibhana jaanti hai, bina koi shor machaye.",
     },
     {
-      at: 0.69, end: 0.76, type: "img",
-      src: "assets/images/timeline/2025-cake.jpg",
-      chap: "CHAPTER 03 · THROUGH THE YEARS",
-      sub: "Chahe 2023 ka pehla birthday ho, 2024 ki hansi, ya 2025 ka cake…",
+      at: 0.67, end: 0.72, type: "img",
+      src: "assets/images/timeline/2023-first-birthday.jpg",
+      chap: "CHAPTER 03 · 2023 → 2024",
+      sub: "Chahe 2023 ki wo pehli khushi ho…",
       kb: "zoom-in",
       portrait: true,
     },
     {
-      at: 0.76, end: 0.85, type: "img",
+      at: 0.72, end: 0.77, type: "img",
+      src: "assets/images/timeline/2024-second-birthday.jpg",
+      chap: "CHAPTER 03 · 2024",
+      sub: "…2024 ki hansi…",
+      kb: "pan-right",
+      portrait: true,
+    },
+    {
+      at: 0.77, end: 0.82, type: "img",
+      src: "assets/images/timeline/2025-cake.jpg",
+      chap: "CHAPTER 03 · 2025",
+      sub: "…2025 ka wo cake…",
+      kb: "zoom-in",
+      portrait: true,
+    },
+    {
+      at: 0.82, end: 0.88, type: "img",
       src: "assets/images/timeline/2026-emporium.jpg",
-      chap: "CHAPTER 03 · THROUGH THE YEARS",
-      sub: "…ya 2026 mein Emporium ka wo mushkil magar yaadgaar din — uski simplicity sabse upar rehti hai.",
+      chap: "CHAPTER 03 · 2026 EMPORIUM",
+      sub: "…ya 2026 mein Emporium ka wo mushkil magar yaadgaar din — uski saadgi aur hansi sabse upar rehti hai.",
       kb: "zoom-out",
       portrait: true,
     },
     {
-      at: 0.85, end: 0.94, type: "video",
+      at: 0.88, end: 0.94, type: "video",
       src: "assets/video/memory-film.mp4",
       chap: "FINALE · COMPLETELY ORIGINAL",
-      sub: "Apne thode se gusse, apni perfectionism, aur apne sabse achhe dil ke saath — Mahrukh bilkul original hai.",
+      sub: "Apne thode se gusse, chhoti shikayaton, aur sabse achhe dil ke saath — Mahrukh bilkul original hai.",
     },
     {
       at: 0.94, end: 1.01, type: "title",
       chap: "9 JANUARY 2027",
       title: "Happy Birthday, Mahrukh",
-      sub: "Khuda tumhein hamesha khush rakhe, sukoon de — aur thoda kam gussa aane ki taufeeq de. 🌙",
+      sub: "Khuda tumhein hamesha khush rakhe, dil ko sukoon de — aur haan, thoda kam gussa aane ki taufeeq de. 🌙",
     },
   ];
 
   const VOICE_SRC = "assets/voice/doc-who-is-mahrukh.mp3";
-  const BED_SRC = "assets/music/background.mp3";
+  const BED_SRC = "assets/music/doc-nostalgia-score.mp3";
+  const BED_VOL = 0.17;
 
   let els = null;
-  let voice = null, bed = null, audioCtx = null, eqConnected = false;
+  let voice = null, bed = null, audioCtx = null, eqConnected = false, bedFade = null;
   let raf = 0, playing = false, activeIdx = -1, ended = false, muted = false;
   let activeVideo = null;
 
@@ -136,6 +154,17 @@
     return els;
   }
 
+  function fadeBed(target, ms = 600) {
+    if (!bed) return;
+    if (bedFade) clearInterval(bedFade);
+    const start = bed.volume, t0 = performance.now();
+    bedFade = setInterval(() => {
+      const k = Math.min(1, (performance.now() - t0) / ms);
+      bed.volume = muted ? 0 : start + (target - start) * k;
+      if (k >= 1) { clearInterval(bedFade); bedFade = null; }
+    }, 24);
+  }
+
   function ensureAudio() {
     if (!voice) {
       voice = new Audio(VOICE_SRC);
@@ -149,7 +178,7 @@
       bed = new Audio(BED_SRC);
       bed.loop = true;
       bed.preload = "auto";
-      bed.volume = 0.14;
+      bed.volume = 0;
     }
     if (!eqConnected) {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -157,16 +186,17 @@
         try {
           audioCtx = audioCtx || new AC();
           const src = audioCtx.createMediaElementSource(voice);
+          // Deep cinema narrator mastering EQ
           const low = audioCtx.createBiquadFilter();
-          low.type = "lowshelf"; low.frequency.value = 120; low.gain.value = 7.5;
+          low.type = "lowshelf"; low.frequency.value = 110; low.gain.value = 9.0;
           const body = audioCtx.createBiquadFilter();
-          body.type = "peaking"; body.frequency.value = 250; body.Q.value = 1.0; body.gain.value = 2.5;
+          body.type = "peaking"; body.frequency.value = 220; body.Q.value = 1.0; body.gain.value = 3.2;
           const pres = audioCtx.createBiquadFilter();
-          pres.type = "peaking"; pres.frequency.value = 3100; pres.Q.value = 1.2; pres.gain.value = 2.0;
+          pres.type = "peaking"; pres.frequency.value = 3200; pres.Q.value = 1.15; pres.gain.value = 2.2;
           const comp = audioCtx.createDynamicsCompressor();
-          comp.threshold.value = -19; comp.ratio.value = 3.5;
+          comp.threshold.value = -20; comp.knee.value = 14; comp.ratio.value = 3.8; comp.attack.value = 0.008; comp.release.value = 0.22;
           const gain = audioCtx.createGain();
-          gain.gain.value = 1.08;
+          gain.gain.value = 1.12;
           src.connect(low); low.connect(body); body.connect(pres); pres.connect(comp); comp.connect(gain); gain.connect(audioCtx.destination);
           eqConnected = true;
         } catch (e) {}
@@ -195,7 +225,13 @@
     els.title.classList.toggle("on", !!b.title);
     els.stage.classList.toggle("is-title", b.type === "title");
 
-    // Crossfade layer
+    // Re-trigger smooth overlay caption animation on every beat
+    els.chap.classList.remove("beat-in");
+    els.sub.classList.remove("beat-in");
+    void els.sub.offsetWidth;
+    els.chap.classList.add("beat-in");
+    els.sub.classList.add("beat-in");
+
     const layer = document.createElement("div");
     layer.className = "doc-layer";
     if (b.type === "img") {
@@ -234,13 +270,13 @@
     requestAnimationFrame(() => layer.classList.add("in"));
     oldLayers.forEach((ol) => {
       ol.classList.remove("in");
-      setTimeout(() => ol.remove(), 900);
+      setTimeout(() => ol.remove(), 1100);
     });
   }
 
   function update(force) {
     if (!els || !voice) return;
-    const dur = isFinite(voice.duration) && voice.duration > 0 ? voice.duration : 81.5;
+    const dur = isFinite(voice.duration) && voice.duration > 0 ? voice.duration : 92;
     const cur = voice.currentTime || 0;
     const frac = Math.max(0, Math.min(1, cur / dur));
     els.fill.style.width = `${frac * 100}%`;
@@ -256,7 +292,7 @@
     ended = true;
     cancelAnimationFrame(raf);
     clearMedia();
-    if (bed) bed.pause();
+    if (bed) { fadeBed(0, 1200); setTimeout(() => { if (!playing && bed) bed.pause(); }, 1250); }
     if (els) {
       showBeat(BEATS.length - 1);
       els.fill.style.width = "100%";
@@ -275,11 +311,11 @@
       cancelAnimationFrame(raf);
       clearMedia();
       if (voice) { try { voice.pause(); voice.currentTime = 0; } catch (e) {} }
-      if (bed) { try { bed.pause(); bed.currentTime = 0; } catch (e) {} }
+      if (bed) { try { bed.pause(); bed.currentTime = 0; bed.volume = 0; } catch (e) {} }
       if (els) {
         els.media.innerHTML = "";
         els.fill.style.width = "0%";
-        els.time.textContent = "0:00 / 1:21";
+        els.time.textContent = "0:00 / 1:32";
         if (els.playBtn) els.playBtn.textContent = "Play the documentary";
         if (els.status) els.status.textContent = "";
         showBeat(0);
@@ -288,14 +324,13 @@
     setMuted(isMuted) {
       muted = !!isMuted;
       if (voice) voice.muted = muted;
-      if (bed) bed.volume = muted ? 0 : 0.14;
+      if (bed) bed.volume = muted ? 0 : BED_VOL;
     },
     async togglePlay(isMuted) {
       ensureEls();
       ensureAudio();
       muted = !!isMuted;
       voice.muted = muted;
-      bed.volume = muted ? 0 : 0.14;
 
       if (ended) {
         ended = false;
@@ -307,7 +342,8 @@
         playing = false;
         cancelAnimationFrame(raf);
         voice.pause();
-        bed.pause();
+        fadeBed(0, 350);
+        setTimeout(() => { if (!playing && bed) bed.pause(); }, 360);
         if (activeVideo) activeVideo.pause();
         if (els && els.playBtn) els.playBtn.textContent = "Resume Documentary";
         return false;
@@ -317,7 +353,8 @@
       playing = true;
       try {
         await voice.play();
-        bed.play().catch(() => {});
+        bed.volume = 0;
+        bed.play().then(() => fadeBed(muted ? 0 : BED_VOL, 900)).catch(() => {});
         if (activeVideo) activeVideo.play().catch(() => {});
         if (els && els.playBtn) els.playBtn.textContent = "Pause Documentary";
         update(true);
@@ -333,7 +370,7 @@
       cancelAnimationFrame(raf);
       clearMedia();
       if (voice) { try { voice.pause(); voice.currentTime = 0; } catch (e) {} }
-      if (bed) { try { bed.pause(); bed.currentTime = 0; } catch (e) {} }
+      if (bed) { try { bed.pause(); bed.currentTime = 0; bed.volume = 0; } catch (e) {} }
     },
   };
 })();

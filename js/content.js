@@ -156,17 +156,15 @@ const GEMS = [
   ["Diamond", "#ffffff", "#9fd8ff", "You", "Not everyone gets a friend like you. I know I did. 💛"],
 ];
 
-// The letter, one paragraph per item
+// The gift-time letter — matched word-for-word to assets/voice/p-letter.mp3
 const LETTER = [
-  "Dear Mahrukh,",
-  "UMT mein hum ajnabi the. Ek simple sa “hello” bheja tha. Mujhe nahi pata tha ke wo hello itni yaadon mein badal jayega.",
-  "Office ke din, lunch ke plans, “makhhan” wali baatein, aur wo cake jo hamesha pending raha. In sab chhoti cheezon mein tum mere liye special rahi ho.",
-  "30 July 2026 ko UMT mein mera aakhri din tha. Office ka saath chhoota, dosti ka nahi. Aaj bhi “4 baje ice cream le aana” jaisi ek line se din achha ho jata hai.",
-  "Tum bohot kam logon jaisi ho. Simple, honest, aur apni hi tarah ki.",
-  "1 January 2026 ko maine likha tha ke kuch rishte alfaaz ke mohtaj nahi hote. Wo baat aaj bhi utni hi sachchi hai.",
-  "Shukriya, Mahrukh, ek dost banne ke liye.",
-  "Meri dua hai ke ye saal tumhein sukoon, success aur wo sab de jo tum dil se chahti ho.",
-  "Happy Birthday, Mahrukh. 💛",
+  "Suno Mahrukh,",
+  "Ye letter maine bilkul dil se likha hai, to aaram se sunna.",
+  "Hum ajnabi ban kar mile the, phir na jaane kab tum meri sabse achhi dost ban gayin.",
+  "Kabhi hansi, kabhi mazaak, kabhi 4 baje ki ice cream, to kabhi yoon hi chup-chaap saath baithna — wo saare din mujhe aaj bhi bohot pyaare hain.",
+  "Zaroori nahi ke zindagi ki har daud mein hum roz milein, par itna yaad rakhna: tumhare hisse ki dua mere dil mein hamesha rahegi.",
+  "Khuda tumhein hamesha khush rakhe, mehfooz rakhe, aur har wo khushi de jiski tum sach mein haqdar ho.",
+  "Happy Birthday, Moonshine. 💛",
   "— Nadab",
 ];
 
