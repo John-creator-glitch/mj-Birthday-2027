@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/app.css?v=12">
-<link rel="stylesheet" href="css/unified.css?v=7">
+<link rel="stylesheet" href="css/unified.css?v=8">
 </head>
 <body>
 <canvas id="gl" aria-label="A 3D celestial kingdom with Nadab as host and Mahrukh as birthday star."></canvas>
@@ -86,9 +86,19 @@
     <div class="sub">Celestial Cinema · Documentary screening</div>
     <h3>Who is Mahrukh?</h3>
     <p class="cinema-intro">Nadab, your host, presents Mahrukh's documentary - a chance to meet her through her story.</p>
-    <video id="cinemaVideo" controls playsinline preload="auto" poster="assets/images/posters/Mahrukh_Celestial_Princess_Documentary_Cover.png" aria-label="Mahrukh documentary rough cut">
-      <source src="assets/video/mahrukh-documentary-rough-cut.mp4" type="video/mp4">
-    </video>
+    <div id="docStage" class="doc-stage" role="region" aria-label="Who is Mahrukh interactive documentary">
+      <div class="doc-media"></div>
+      <div class="doc-vignette" aria-hidden="true"></div>
+      <div class="doc-overlay">
+        <div class="doc-chap"></div>
+        <div class="doc-title"></div>
+        <div class="doc-sub"></div>
+      </div>
+      <div class="doc-bar">
+        <div class="doc-progress" role="slider" aria-label="Documentary timeline" tabindex="0"><div class="doc-progress-fill"></div></div>
+        <span class="doc-time">0:00 / 1:21</span>
+      </div>
+    </div>
     <p id="cinemaStatus" role="status" aria-live="polite"></p>
     <div class="btns"><button class="main" id="cinemaPlay">Play the documentary</button><button id="filmdone">Continue</button></div>
   </div>
@@ -140,7 +150,8 @@
 <script src="js/gl.js"></script>
 <script src="js/chars.js?v=8"></script>
 <script src="js/world.js?v=17"></script>
-<script src="js/story.js?v=41"></script>
+<script src="js/story.js?v=42"></script>
+<script src="js/doc-player.js?v=1"></script>
 <script src="js/premiere-sky.js?v=1"></script>
 <script src="js/unified.js"></script>
 </body>

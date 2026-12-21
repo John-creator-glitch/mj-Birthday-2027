@@ -283,7 +283,7 @@
   function resetStage() {
     ["card", "film", "wish", "lightbox"].forEach(ovHide); $("gnav").classList.add("hide"); $("gardenTabs").classList.add("hide"); $("gprev").classList.remove("hide"); capOff(); gemMessageOff(); bigOff(); hint(""); S.hold = 0; S.pick = null; S.galSection = null; S.paused = false; $("bpause").classList.remove("on");
     document.body.classList.remove("garden-active");
-    $("cinemaVideo").pause(); $("cinemaVideo").currentTime = 0;
+    if (window.DocPlayer) window.DocPlayer.stop();
     scaleAvatars(1); S.gemSeen.clear();
     nad.anim = "idle"; nad.talk = false; nad.root.vis = true;
     mah.anim = "idle"; mah.talk = false; mah.root.vis = false;
@@ -452,11 +452,17 @@
     setCam([c[0] - 6, c[1] + 12, c[2] + 24], [c[0], c[1] + 2, c[2] - 3]);
     await flyTo([c[0], c[1] + 3.0, c[2] + 11.5], [c[0], c[1] + 1.9, c[2] - 3], 3000);
     await say("p-film", { anim: "present" });
-    const video = $("cinemaVideo"), status = $("cinemaStatus");
-    video.pause(); video.currentTime = 0; video.muted = S.muted; if (!S.muted) video.volume = 1; status.textContent = "";
-    stopVoice(); musicVol(0); ovShow("film"); S.hold++;
+    const status = $("cinemaStatus");
+    status.textContent = "";
+    stopVoice(); musicVol(0);
+    if (window.DocPlayer) window.DocPlayer.reset(S.muted);
+    ovShow("film"); S.hold++;
     try { await waitBtn("filmdone"); }
-    finally { video.pause(); video.currentTime = 0; S.hold = Math.max(0, S.hold - 1); ovHide("film"); if (!S.muted && music) { music.volume = .32; if (music.paused) music.play().catch(() => {}); } }
+    finally {
+      if (window.DocPlayer) window.DocPlayer.stop();
+      S.hold = Math.max(0, S.hold - 1); ovHide("film");
+      if (!S.muted && music) { music.volume = .32; if (music.paused) music.play().catch(() => {}); }
+    }
   } });
   sc.push({ name: "The Birthday Gift", async run() {
     chip("A Cake For Mahrukh"); const g = GF; place(nad, g[0] - 2.6, g[1], g[2] + 1.6, .9); place(mah, g[0] + 2.6, g[1], g[2] + 1.6, -.9); sparks(g[0], g[1] + 1.5, g[2], 40, { r: 5, h: 2 });
@@ -588,28 +594,12 @@
   $("bpause").onclick = () => { S.paused = !S.paused; $("bpause").classList.toggle("on", S.paused); $("bpause").firstChild.nodeValue = S.paused ? "▶" : "Ⅱ"; if (S.paused) stopVoice(); if (music) S.paused ? music.pause() : (!S.muted && music.play().catch(() => { })); };
   $("bskip").onclick = () => { stopVoice(); if (S.scene < sc.length - 1) go(S.scene + 1); };
   $("breplay").onclick = () => { stopVoice(); go(Math.max(0, S.scene)); };
-  $("bmute").onclick = () => { S.muted = !S.muted; $("bmute").setAttribute("aria-pressed", String(S.muted)); $("bmute").firstChild.nodeValue = S.muted ? "🔇" : "🔊"; if (S.muted) stopVoice(); if (music) music.volume = S.muted ? 0 : .32; };
+  $("bmute").onclick = () => { S.muted = !S.muted; $("bmute").setAttribute("aria-pressed", String(S.muted)); $("bmute").firstChild.nodeValue = S.muted ? "🔇" : "🔊"; if (S.muted) stopVoice(); if (music) music.volume = S.muted ? 0 : .32; if (window.DocPlayer) window.DocPlayer.setMuted(S.muted); };
   $("cinemaPlay").onclick = async () => {
-    const video = $("cinemaVideo"), status = $("cinemaStatus");
-    status.textContent = "";
     stopVoice(); musicVol(0);
-    video.muted = S.muted;
-    if (!S.muted) video.volume = 1;
-    if (video.readyState === 0) video.load();
-    try { await video.play(); } catch (error) {
-      status.textContent = "The documentary could not start. Please try the player controls.";
-      console.error("Cinema documentary playback failed.", error);
-    }
+    if (music && !music.paused) music.pause();
+    if (window.DocPlayer) await window.DocPlayer.togglePlay(S.muted);
   };
-  $("cinemaVideo").addEventListener("waiting", () => { $("cinemaStatus").textContent = "Buffering the documentary..."; });
-  $("cinemaVideo").addEventListener("play", () => { stopVoice(); if (music && !music.paused) music.pause(); });
-  $("cinemaVideo").addEventListener("playing", () => { $("cinemaStatus").textContent = ""; stopVoice(); if (music && !music.paused) music.pause(); });
-  $("cinemaVideo").addEventListener("pause", () => { if (S.hold === 0 && !S.muted && music && music.paused) music.play().catch(() => {}); });
-  $("cinemaVideo").addEventListener("ended", () => { $("cinemaStatus").textContent = "The screening is complete. Continue when you are ready."; if (S.hold === 0 && !S.muted && music && music.paused) music.play().catch(() => {}); });
-  $("cinemaVideo").addEventListener("error", () => {
-    $("cinemaStatus").textContent = "The documentary could not load. Please try again.";
-    console.error("Cinema documentary failed to load.", $("cinemaVideo").error);
-  });
   $("bcap").onclick = () => { S.caps = !S.caps; $("bcap").classList.toggle("on", S.caps); $("bcap").setAttribute("aria-pressed", String(S.caps)); if (!S.caps) capOff(); };
   $("gnext").onclick = () => { if (S.pick === "garden") { S.galNext = Math.min(SEQ.length, S.galI + 1); cancelSub(); } };
   $("gprev").onclick = () => { if (S.pick === "garden") { S.galNext = Math.max(0, S.galI - 1); cancelSub(); } };

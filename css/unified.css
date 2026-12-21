@@ -476,6 +476,114 @@ body.garden-active #gardenTabs {
   }
 }
 
+/* Interactive HD Documentary Screening Stage ("Who is Mahrukh?") */
+.doc-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 58vh;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #080614;
+  border: 1px solid rgba(233, 211, 160, 0.48);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72), inset 0 0 60px rgba(185, 166, 232, 0.14);
+}
+.doc-media { position: absolute; inset: 0; }
+.doc-layer {
+  position: absolute; inset: 0;
+  opacity: 0;
+  transition: opacity 0.85s ease;
+  overflow: hidden;
+}
+.doc-layer.in { opacity: 1; }
+.doc-bg-blur {
+  position: absolute; inset: -6%; width: 112%; height: 112%;
+  object-fit: cover; filter: blur(26px) brightness(0.36) saturate(1.15);
+}
+.doc-fg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+}
+.doc-fg.cover { object-fit: cover; }
+.doc-fg.contain { object-fit: contain; padding: 12px 12px 58px; }
+.kb-zoom-in { animation: kbZoomIn 9s ease-out forwards; }
+.kb-zoom-out { animation: kbZoomOut 9s ease-out forwards; }
+.kb-pan-left { animation: kbPanLeft 9s ease-out forwards; }
+.kb-pan-right { animation: kbPanRight 9s ease-out forwards; }
+.kb-pan-up { animation: kbPanUp 9s ease-out forwards; }
+@keyframes kbZoomIn { from { transform: scale(1.0); } to { transform: scale(1.09); } }
+@keyframes kbZoomOut { from { transform: scale(1.10); } to { transform: scale(1.0); } }
+@keyframes kbPanLeft { from { transform: scale(1.08) translateX(2.5%); } to { transform: scale(1.08) translateX(-2.5%); } }
+@keyframes kbPanRight { from { transform: scale(1.08) translateX(-2.5%); } to { transform: scale(1.08) translateX(2.5%); } }
+@keyframes kbPanUp { from { transform: scale(1.06) translateY(2.5%); } to { transform: scale(1.06) translateY(-2.5%); } }
+.doc-endcard {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 42%, rgba(112, 68, 152, 0.55), rgba(8, 6, 20, 0.98) 70%);
+}
+.doc-vignette {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(6, 5, 16, 0.35) 0%, transparent 26%, transparent 58%, rgba(6, 5, 16, 0.92) 100%);
+}
+.doc-overlay {
+  position: absolute; left: 0; right: 0; bottom: 38px;
+  padding: 0 clamp(14px, 3vw, 32px);
+  text-align: center;
+  pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  transition: bottom 0.6s ease;
+}
+.doc-stage.is-title .doc-overlay { bottom: 50%; transform: translateY(42%); }
+.doc-chap {
+  font: 700 clamp(9.5px, 1vw, 11.5px)/1.2 "Instrument Sans", system-ui, sans-serif;
+  letter-spacing: 0.28em; text-transform: uppercase;
+  color: #E9D3A0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+}
+.doc-title {
+  display: none;
+  font: 600 clamp(24px, 4.4vw, 48px)/1.05 "Cormorant Garamond", Georgia, serif;
+  color: #FFF8E5;
+  letter-spacing: 0.05em;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.95), 0 0 26px rgba(233, 211, 160, 0.35);
+}
+.doc-title.on { display: block; }
+.doc-sub {
+  max-width: 68ch;
+  font: 500 clamp(13.5px, 1.5vw, 17px)/1.42 "Cormorant Garamond", Georgia, serif;
+  color: #F7F1FA;
+  background: rgba(10, 8, 22, 0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 6px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(233, 211, 160, 0.22);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.95);
+}
+.doc-bar {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 14px;
+  background: rgba(6, 5, 16, 0.78);
+}
+.doc-progress {
+  flex: 1; height: 6px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  cursor: pointer; overflow: hidden;
+}
+.doc-progress-fill {
+  height: 100%; width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #E9D3A0, #F3C9D6);
+}
+.doc-time {
+  font: 600 11.5px/1 "Instrument Sans", system-ui, sans-serif;
+  color: #E9D3A0; min-width: 72px; text-align: right;
+}
+@media (max-width: 720px) {
+  .doc-stage { max-height: 44dvh; }
+  .doc-overlay { bottom: 32px; gap: 3px; }
+  .doc-sub { font-size: 13px; padding: 5px 10px; }
+}
+
 /* Nostalgic Memory Wish Jar card */
 .panel.jar-panel {
   max-width: 470px;
