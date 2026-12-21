@@ -108,19 +108,19 @@
       at: 0.88, end: 0.94, type: "video",
       src: "assets/video/memory-film.mp4",
       chap: "FINALE · COMPLETELY ORIGINAL",
-      sub: "Apne thode se gusse, chhoti shikayaton, aur sabse achhe dil ke saath — Mahrukh bilkul original hai.",
+      sub: "Isi liye apne thode se gusse aur apne sabse achhe dil ke saath — Mahrukh bilkul original hai.",
     },
     {
       at: 0.94, end: 1.01, type: "title",
       chap: "9 JANUARY 2027",
       title: "Happy Birthday, Mahrukh",
-      sub: "Khuda tumhein hamesha khush rakhe, dil ko sukoon de — aur haan, thoda kam gussa aane ki taufeeq de. 🌙",
+      sub: "Khuda tumhein hamesha khush rakhe aur dil ko sukoon de. Happy Birthday, Mahrukh. 🌙",
     },
   ];
 
   const VOICE_SRC = "assets/voice/doc-who-is-mahrukh.mp3?v=3";
-  const BED_SRC = "assets/music/doc-nostalgia-score.mp3?v=2";
-  const BED_VOL = 0.34;
+  const BED_SRC = "assets/music/background.mp3";
+  const BED_VOL = 0.42;
 
   let els = null;
   let voice = null, bed = null, audioCtx = null, eqConnected = false, bedFade = null;
@@ -196,7 +196,7 @@
           const comp = audioCtx.createDynamicsCompressor();
           comp.threshold.value = -20; comp.knee.value = 14; comp.ratio.value = 3.8; comp.attack.value = 0.008; comp.release.value = 0.22;
           const gain = audioCtx.createGain();
-          gain.gain.value = 1.12;
+          gain.gain.value = 0.96; // Balanced studio blend with full-length background music bed
           src.connect(low); low.connect(body); body.connect(pres); pres.connect(comp); comp.connect(gain); gain.connect(audioCtx.destination);
           eqConnected = true;
         } catch (e) {}

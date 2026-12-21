@@ -477,11 +477,20 @@ body.garden-active #gardenTabs {
 }
 
 /* Interactive HD Documentary Screening Stage ("Who is Mahrukh?") */
+#film .film-panel {
+  width: min(820px, 92vw);
+  max-width: 92vw;
+  margin: 0 auto;
+  padding: 18px 20px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
 .doc-stage {
   position: relative;
   width: 100%;
+  max-width: 100%;
   aspect-ratio: 16 / 9;
-  max-height: 58vh;
+  max-height: 52vh;
   border-radius: 14px;
   overflow: hidden;
   background: #080614;
