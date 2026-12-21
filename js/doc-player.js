@@ -118,9 +118,9 @@
     },
   ];
 
-  const VOICE_SRC = "assets/voice/doc-who-is-mahrukh.mp3";
-  const BED_SRC = "assets/music/doc-nostalgia-score.mp3";
-  const BED_VOL = 0.17;
+  const VOICE_SRC = "assets/voice/doc-who-is-mahrukh.mp3?v=3";
+  const BED_SRC = "assets/music/doc-nostalgia-score.mp3?v=2";
+  const BED_VOL = 0.34;
 
   let els = null;
   let voice = null, bed = null, audioCtx = null, eqConnected = false, bedFade = null;
@@ -352,9 +352,12 @@
       if (els && els.status) els.status.textContent = "";
       playing = true;
       try {
-        await voice.play();
-        bed.volume = 0;
-        bed.play().then(() => fadeBed(muted ? 0 : BED_VOL, 900)).catch(() => {});
+        // Start BOTH voice and music bed directly inside the user click gesture so browsers never block music
+        bed.volume = muted ? 0 : BED_VOL;
+        const vp = voice.play();
+        const bp = bed.play().catch(() => {});
+        await vp;
+        await bp;
         if (activeVideo) activeVideo.play().catch(() => {});
         if (els && els.playBtn) els.playBtn.textContent = "Pause Documentary";
         update(true);
