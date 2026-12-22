@@ -577,12 +577,13 @@
   sc.push({ name: "One Last Chapter", async run() {
     chip("One Last Chapter");
     const fwBeats = [
-      { at: 0.00, end: 0.14, img: "assets/images/timeline/2022-umt.jpg", cap: "Mahrukh, maine kabhi nahi socha tha ke ye sab mujhe aaj hi tumhein bhejna padega." },
-      { at: 0.14, end: 0.30, img: "assets/images/timeline/2023-first-birthday.jpg", cap: "Mera dil tha ke 9 January ko hum mil kar 2027 ka ye din celebrate karte aur isey yaadgar banate, lekin shayad zindagi ko kuch aur hi manzoor tha." },
-      { at: 0.30, end: 0.45, img: "assets/images/timeline/2024-second-birthday.jpg", cap: "Jo kuch bhi maine tumhare liye banaya aur jo kuch bhi humne saath jiya woh sab bilkul dil se tha aur hamesha rahega." },
-      { at: 0.45, end: 0.62, img: "assets/images/timeline/2025-cake.jpg", cap: "Ab shayad tumhari zindagi mein naye log aur naye raaste hain aur main poori izzat aur khamoshi ke saath tumhari khushi ki dua karte hue peeche hat raha hoon." },
-      { at: 0.62, end: 0.78, img: "assets/images/timeline/2026-emporium.jpg", cap: "Na koi shikwa hai na koi narazgi bas dil se yahi dua hai ke aane wala saal 2027 aur aage ki poori zindagi tumhare liye sukoon aur be-shumar khushiyan le kar aaye." },
-      { at: 0.78, end: 0.90, img: "assets/images/photos/photo-01.jpg", cap: "Kuch yaadein hamesha khoobsurat rehti hain chahe raaste badal hi kyun na jayein." },
+      { at: 0.00, end: 0.12, img: "assets/images/timeline/2022-umt.jpg", cap: "Mahrukh, maine kabhi nahi socha tha ke ye sab mujhe aaj hi tumhein bhejna padega." },
+      { at: 0.12, end: 0.25, img: "assets/images/timeline/2023-first-birthday.jpg", cap: "Mera dil tha ke 9 January ko hum mil kar 2027 ka ye din celebrate karte aur isey yaadgar banate lekin shayad zindagi ko kuch aur hi manzoor tha." },
+      { at: 0.25, end: 0.38, img: "assets/images/timeline/2024-second-birthday.jpg", cap: "Jo kuch bhi maine tumhare liye banaya aur jo kuch bhi humne saath jiya woh sab bilkul dil se tha aur hamesha rahega." },
+      { at: 0.38, end: 0.52, img: "assets/images/timeline/2025-cake.jpg", cap: "Ab shayad tumhari zindagi mein naye log aur naye raaste hain aur main poori izzat aur khamoshi ke saath tumhari khushi ki dua karte hue peeche hat raha hoon." },
+      { at: 0.52, end: 0.65, img: "assets/images/timeline/2026-emporium.jpg", cap: "Na koi shikwa hai na koi narazgi bas dil se yahi dua hai ke aane wala saal 2027 aur aage ki poori zindagi tumhare liye sukoon aur be-shumar khushiyan le kar aaye." },
+      { at: 0.65, end: 0.80, img: "assets/images/photos/photo-06.jpg", cap: "Aur haan Mahrukh, meri taraf se darwaza hamesha khula hai. Kabhi bhi kisi cheez ki zaroorat ho ya bas baat karne ka dil kare to aawaz dene mein mat ghabrana, main yahin milunga." },
+      { at: 0.80, end: 0.90, img: "assets/images/photos/photo-01.jpg", cap: "Kuch yaadein hamesha khoobsurat rehti hain chahe raaste badal hi kyun na jayein." },
       { at: 0.90, end: 1.01, img: "assets/images/photos/photo-02.jpg", cap: "Salgirah peshgi mubarak ho Mahrukh. Apna bohat khayal rakhna. — Nadab · Khuda Hafiz." },
     ];
     let th = document.getElementById("fwTheater");
@@ -637,9 +638,9 @@
 
     stopVoice();
     if (music && !music.paused) music.pause();
-    const fwAudio = new Audio("assets/voice/one-last-chapter.mp3?v=4");
+    const fwAudio = new Audio("assets/voice/one-last-chapter.mp3?v=5");
     fwAudio.preload = "auto";
-    attachVoiceEQ("one-last-chapter-v4", fwAudio);
+    attachVoiceEQ("one-last-chapter-v5", fwAudio);
     ensureVoiceBus();
     const fwBed = new Audio(MUSIC);
     fwBed.loop = true;
@@ -719,7 +720,7 @@
     nad.root.s = nBaseScale.slice();
     mah.yawT = 0;
     mah.anim = "wave";
-    big("HAPPY BIRTHDAY<br><em>MAHRUKH</em>", "Some memories deserve a beautiful place. — Nadab");
+    big("HAPPY BIRTHDAY<br><em>MAHRUKH</em>", "The door is always open — whenever you need, I am right here. — Nadab");
   } });
 
   /* ---------- runner ---------- */
