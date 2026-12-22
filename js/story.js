@@ -600,34 +600,56 @@
       return;
     }
     el.className = "panel farewell-panel fw-reading";
+    const fwPics = [
+      "assets/images/timeline/2022-umt.jpg",
+      "assets/images/timeline/2023-first-birthday.jpg",
+      "assets/images/timeline/2024-second-birthday.jpg",
+      "assets/images/timeline/2025-cake.jpg",
+      "assets/images/timeline/2026-emporium.jpg",
+      "assets/images/photos/photo-01.jpg",
+      "assets/images/photos/photo-02.jpg",
+    ];
     el.innerHTML =
+      `<div class="fw-mem-bg" aria-hidden="true">${fwPics.map((src, i) => `<img src="${src}" alt="" class="fw-mem-img${i === 0 ? " active" : ""}">`).join("")}</div>` +
+      `<div class="fw-mem-scrim" aria-hidden="true"></div>` +
+      `<div class="fw-content">` +
       `<div class="fw-sky" aria-hidden="true">✦ 🌙 ✦</div>` +
-      `<div class="sub">9 January 2027 · A Peaceful Goodbye</div>` +
+      `<div class="sub">2027 · A Peaceful Goodbye</div>` +
       `<h3>One Last Chapter</h3>` +
       `<div class="fw-body">` +
       `<p class="fw-sal">Mahrukh,</p>` +
-      `<p>Kuch kahaniyan apne anjaam tak nahi pahunchtin lekin iska matlab ye nahi hota ke unke khoobsurat lamhe be-maani thay.</p>` +
-      `<p>Ye chhoti si duniya maine tumhare liye banayi thi. Ismein kuch yaadein hain kuch khayal kuch muskurahatein aur bohot si woh baatein jo shayad kabhi lafzon mein keh nahi saka.</p>` +
-      `<p>Maine socha tha ke 9 January ko tumhein ye sab dikhaunga aur tumhare chehre par ek muskurahat dekhunga. Lekin zindagi hamesha hamari sochi hui kahani ke mutabiq nahi chalti.</p>` +
-      `<p>Aaj main tumhari marzi ka ehtram karte hue peeche hat raha hoon. Na koi shikwa na koi sawaal aur na tumse koi jawab talab hai.</p>` +
-      `<p>Tumhara birthday tumhara din hai. Meri dua hai ke tumhari zindagi mein hamesha khushiyan sukoon kamyabi aur behtareen log rahen.</p>` +
-      `<p>Apni zindagi ka ek khoobsurat hissa banne ka shukriya. Some memories deserve a beautiful place even when the journey ends.</p>` +
-      `<p class="fw-sign">Happy Birthday Mahrukh.<br>With respect,<br>— Nadab<br><em>Khuda Hafiz.</em></p>` +
+      `<p>Maine kabhi nahi socha tha ke ye sab mujhe aaj hi tumhein bhejna padega.</p>` +
+      `<p>Mera dil tha ke 9 January ko hum saath ja kar tumhari pasand ka gift lete aur 2027 ka ye din muskurate hue manate lekin shayad zindagi ko kuch aur hi manzoor tha.</p>` +
+      `<p>Jo kuch bhi maine tumhare liye banaya aur jo kuch bhi humne saath jiya woh sab bilkul dil se tha aur hamesha rahega.</p>` +
+      `<p>Ab shayad tumhari zindagi mein naye log aur naye raaste hain aur main poori izzat aur khamoshi ke saath tumhari khushi ki dua karte hue peeche hat raha hoon.</p>` +
+      `<p>Na koi shikwa hai na koi narazgi bas dil se yahi dua hai ke aane wala saal 2027 aur aage ki poori zindagi tumhare liye sukoon aur be-shumar khushiyan le kar aaye.</p>` +
+      `<p>Kuch yaadein hamesha khoobsurat rehti hain chahe raaste badal hi kyun na jayein.</p>` +
+      `<p class="fw-sign">Salgirah peshgi mubarak ho Mahrukh.<br>Apna bohat khayal rakhna.<br>— Nadab<br><em>Khuda Hafiz.</em></p>` +
       `</div>` +
       `<div class="fw-audio-row">` +
       `<button class="main" id="fwListen">Listen to the Farewell Voice</button>` +
       `<button id="fwDone">Close Gently</button>` +
       `</div>` +
-      `<p class="fw-coda">And now, the story continues in its own way.</p>`;
+      `<p class="fw-coda">Some memories deserve a beautiful place even when the journey ends.</p>` +
+      `</div>`;
+    const fwImgs = Array.from(el.querySelectorAll(".fw-mem-img"));
+    let fwSlideIdx = 0;
+    const fwSlideTimer = setInterval(() => {
+      if (!fwImgs.length) return;
+      fwImgs[fwSlideIdx].classList.remove("active");
+      fwSlideIdx = (fwSlideIdx + 1) % fwImgs.length;
+      fwImgs[fwSlideIdx].classList.add("active");
+    }, 4200);
     let fwAudio = null;
     const stopFw = () => {
+      clearInterval(fwSlideTimer);
       if (fwAudio) { try { fwAudio.pause(); } catch (_) {} if (curVoice === fwAudio) curVoice = null; fwAudio = null; }
       if (!S.muted) fadeMusic(.32, 600);
     };
     const playFw = () => {
       if (S.muted) return;
       if (!fwAudio) {
-        fwAudio = new Audio("assets/voice/one-last-chapter.mp3");
+        fwAudio = new Audio("assets/voice/one-last-chapter.mp3?v=2");
         fwAudio.preload = "auto";
         attachVoiceEQ("one-last-chapter", fwAudio);
         ensureVoiceBus();
