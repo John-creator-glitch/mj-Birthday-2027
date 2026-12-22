@@ -666,6 +666,77 @@ body.garden-active #gardenTabs {
   .doc-sub { font-size: 13px; padding: 5px 10px; }
 }
 
+/* One Last Chapter — Peaceful, Dignified Farewell */
+.panel.farewell-panel {
+  max-width: 560px;
+  padding: clamp(24px, 4vw, 38px);
+  text-align: center;
+  background:
+    radial-gradient(ellipse 75% 45% at 50% 0%, rgba(233, 211, 160, 0.14), transparent 68%),
+    linear-gradient(175deg, rgba(16, 16, 36, 0.97) 0%, rgba(8, 9, 20, 0.99) 100%);
+  border: 1px solid rgba(233, 211, 160, 0.48);
+  box-shadow:
+    0 0 0 1px rgba(255, 244, 214, 0.08) inset,
+    0 28px 90px rgba(0, 0, 0, 0.85),
+    0 0 70px rgba(233, 211, 160, 0.12);
+}
+.fw-sky {
+  font-size: 28px;
+  letter-spacing: 0.3em;
+  color: #E9D3A0;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 0 16px rgba(233, 211, 160, 0.45));
+}
+.panel.farewell-panel .sub {
+  letter-spacing: 0.24em;
+  color: rgba(233, 211, 160, 0.88);
+}
+.panel.farewell-panel h3 {
+  margin: 6px 0 16px;
+  font: 600 clamp(26px, 4.4vw, 36px)/1.1 "Cormorant Garamond", Georgia, serif;
+  color: #FFF8E5;
+}
+.fw-intro {
+  font: 500 clamp(17px, 2vw, 19.5px)/1.65 "Cormorant Garamond", Georgia, serif;
+  color: rgba(243, 237, 247, 0.92);
+  margin: 0 0 18px;
+}
+.fw-body {
+  text-align: left;
+  max-width: 48ch;
+  margin: 0 auto 18px;
+}
+.fw-body p {
+  font: 500 clamp(16px, 1.8vw, 18.5px)/1.7 "Cormorant Garamond", Georgia, serif;
+  color: #F2ECF7;
+  margin: 0 0 12px;
+}
+.fw-body .fw-sal {
+  font-style: italic;
+  font-size: clamp(19px, 2.2vw, 22px);
+  color: #FFE6AE;
+}
+.fw-body .fw-sign {
+  text-align: right;
+  font-style: italic;
+  color: #E9D3A0;
+  margin-top: 16px;
+  line-height: 1.6;
+}
+.fw-audio-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+.fw-coda {
+  margin: 16px 0 0;
+  font: italic 500 14px/1.4 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: 0.04em;
+  color: rgba(223, 205, 239, 0.72);
+}
+
 /* Nostalgic Memory Wish Jar card */
 .panel.jar-panel {
   max-width: 470px;

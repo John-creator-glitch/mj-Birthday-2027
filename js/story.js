@@ -571,7 +571,100 @@
     const flight = flyTo([CG[0], CG[1] + 40, CG[2] + 40], [CG[0], CG[1] + 35, CG[2] + 18], duration);
     try { await Promise.all([lift, flight]); } finally { clearInterval(tick); }
     big("HAPPY BIRTHDAY<br><em>MAHRUKH</em>", "With best wishes, Nadab.");
-    await wait(2600);
+    await wait(2800);
+    bigOff();
+  } });
+  sc.push({ name: "One Last Chapter", async run() {
+    chip("One Last Chapter");
+    const el = $("cardp");
+    el.className = "panel farewell-panel";
+    el.innerHTML =
+      `<div class="fw-sky" aria-hidden="true">🌙 ✦</div>` +
+      `<div class="sub">Optional · After the celebration</div>` +
+      `<h3>One Last Chapter</h3>` +
+      `<p class="fw-intro">Mahrukh, birthday celebration yahin mukammal hota hai. Agar tumhara dil chahe to aakhri page par kuch lafz aur ek aakhri dua intezaar kar rahi hai.</p>` +
+      `<div class="btns">` +
+      `<button class="main" id="fwOpen">Read One Last Chapter</button>` +
+      `<button id="fwClose">Stay in the Stars</button>` +
+      `</div>`;
+    ovShow("card");
+    const wantsOpen = await new Promise((res, rej) => {
+      const done = (v) => { $("fwOpen").onclick = null; $("fwClose").onclick = null; res(v); };
+      $("fwOpen").onclick = () => done(true);
+      $("fwClose").onclick = () => done(false);
+      S.pend.push({ tok: S.tok, sub: S.sub, res: () => done(false), rej });
+    });
+    if (!wantsOpen) {
+      ovHide("card");
+      big("HAPPY BIRTHDAY<br><em>MAHRUKH</em>", "Always wishing you peace and happiness. — Nadab");
+      return;
+    }
+    el.className = "panel farewell-panel fw-reading";
+    el.innerHTML =
+      `<div class="fw-sky" aria-hidden="true">✦ 🌙 ✦</div>` +
+      `<div class="sub">9 January 2027 · A Peaceful Goodbye</div>` +
+      `<h3>One Last Chapter</h3>` +
+      `<div class="fw-body">` +
+      `<p class="fw-sal">Mahrukh,</p>` +
+      `<p>Kuch kahaniyan apne anjaam tak nahi pahunchtin lekin iska matlab ye nahi hota ke unke khoobsurat lamhe be-maani thay.</p>` +
+      `<p>Ye chhoti si duniya maine tumhare liye banayi thi. Ismein kuch yaadein hain kuch khayal kuch muskurahatein aur bohot si woh baatein jo shayad kabhi lafzon mein keh nahi saka.</p>` +
+      `<p>Maine socha tha ke 9 January ko tumhein ye sab dikhaunga aur tumhare chehre par ek muskurahat dekhunga. Lekin zindagi hamesha hamari sochi hui kahani ke mutabiq nahi chalti.</p>` +
+      `<p>Aaj main tumhari marzi ka ehtram karte hue peeche hat raha hoon. Na koi shikwa na koi sawaal aur na tumse koi jawab talab hai.</p>` +
+      `<p>Tumhara birthday tumhara din hai. Meri dua hai ke tumhari zindagi mein hamesha khushiyan sukoon kamyabi aur behtareen log rahen.</p>` +
+      `<p>Apni zindagi ka ek khoobsurat hissa banne ka shukriya. Some memories deserve a beautiful place even when the journey ends.</p>` +
+      `<p class="fw-sign">Happy Birthday Mahrukh.<br>With respect,<br>— Nadab<br><em>Khuda Hafiz.</em></p>` +
+      `</div>` +
+      `<div class="fw-audio-row">` +
+      `<button class="main" id="fwListen">Listen to the Farewell Voice</button>` +
+      `<button id="fwDone">Close Gently</button>` +
+      `</div>` +
+      `<p class="fw-coda">And now, the story continues in its own way.</p>`;
+    let fwAudio = null;
+    const stopFw = () => {
+      if (fwAudio) { try { fwAudio.pause(); } catch (_) {} if (curVoice === fwAudio) curVoice = null; fwAudio = null; }
+      if (!S.muted) fadeMusic(.32, 600);
+    };
+    const playFw = () => {
+      if (S.muted) return;
+      if (!fwAudio) {
+        fwAudio = new Audio("assets/voice/one-last-chapter.mp3");
+        fwAudio.preload = "auto";
+        attachVoiceEQ("one-last-chapter", fwAudio);
+        ensureVoiceBus();
+        fwAudio.onended = () => {
+          if (curVoice === fwAudio) curVoice = null;
+          if (!S.muted) fadeMusic(.32, 700);
+          const btn = $("fwListen");
+          if (btn) btn.textContent = "Replay Farewell Voice";
+        };
+      }
+      if (!fwAudio.paused) {
+        fwAudio.pause();
+        const btn = $("fwListen");
+        if (btn) btn.textContent = "Resume Farewell Voice";
+        return;
+      }
+      stopVoice();
+      curVoice = fwAudio;
+      fadeMusic(.09, 500);
+      fwAudio.play().then(() => {
+        const btn = $("fwListen");
+        if (btn) btn.textContent = "Pause Farewell Voice";
+      }).catch(() => {});
+    };
+    $("fwListen").onclick = playFw;
+    // Start calm farewell narration automatically once opened
+    if (!S.muted) playFw();
+    try {
+      await new Promise((res, rej) => {
+        $("fwDone").onclick = () => res();
+        S.pend.push({ tok: S.tok, sub: S.sub, res, rej });
+      });
+    } finally {
+      stopFw();
+      ovHide("card");
+    }
+    big("HAPPY BIRTHDAY<br><em>MAHRUKH</em>", "Some memories deserve a beautiful place. — Nadab");
   } });
 
   /* ---------- runner ---------- */
