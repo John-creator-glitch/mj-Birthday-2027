@@ -16,7 +16,7 @@
     "cd-host2": ["Main Nadab hoon, aur aaj tumhara host hoon.", "Mahrukh, aaj tum is kingdom ki Queen ho, aur ye sab kuch bas tumhare liye sajaya gaya hai."],
     "cd-queen": ["To pesh hain, is Celestial Kingdom ki sabse khaas shakhsiyat,", "Mahrukh."],
     "cd-majesty": ["Her Majesty, Queen Mahrukh."],
-    "cd-tour": ["Ye tumhara kingdom hai, Mahrukh.", "Us taraf Garden of Memories hai, jahan hamari sabse pyaari yaadein saji hain.", "Idhar cinema hai, aur aage ek chhota sa surprise. Chalo, pehle yaadon ke baghiche mein chalte hain."],
+    "cd-tour": ["Ye tumhara kingdom hai, Mahrukh.", "Us taraf Garden of Memories hai, jahan hamari sabse pyaari yaadein saji hain.", "Idhar cinema hai, aur aage ek chhota sa surprise. Chalo, pehle yaadon ke baagh mein chalte hain."],
     "cd-gift": ["Yahan tumhare liye ek gift box hai. Iske andar ek cake hai."],
     "cd-candle-intro": ["Sab log zara tawajjoh dein, please. Ab Mahrukh candles bujhane wali hain. Chalo, sab milkar ye pal celebrate karte hain."],
     "cd-hall": ["Ab waqt hai cake cutting ka. Sab muskurate hue tumhari taraf dekh rahe hain."],
@@ -26,7 +26,7 @@
       "Khuda tumhein hamesha khush rakhe, sehatmand rakhe, aur tumhare dil ko sukoon de.",
       "Tum jo bhi karna chahti ho, us par bharosa rakho, himmat rakho aur bas aage badhti raho.",
       "Aane wale saal mein tumhein achhe log milen, achhe mauqe milen, aur woh sab kuch mile jiski tum haqdar ho.",
-      "Bas ek dost ki taraf se itni si dua. Janamdin mubarak, Mahrukh."
+      "Bas ek dost ki taraf se itni si dua. Salgirah mubarak, Mahrukh."
     ],
     "cd-sky": ["Dekho, ab tumhari ye wish aasman ke sitaron tak ja rahi hai, Mahrukh."],
   };

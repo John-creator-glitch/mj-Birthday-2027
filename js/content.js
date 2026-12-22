@@ -225,7 +225,7 @@ const NARR = {
   "p-cert": ["Aur ye raha tumhara official certificate.", "Best larka in female version. Naam hi kaafi hai."],
   "p-wish": ["Ab ek chhota sa kaam, aankhein band karo Mahrukh.", "Dil se ek pyaari si wish maango, aur mombattiyan bujha do."],
   "blown": ["Ho gayi wish, Khuda kare tumhari har dua poori ho. Aur dekho, paas hi wo Memory Jar bhi chamak raha hai.", "Chaho to apni ye wish usmein mehfooz kar do, bilkul waise jaise 8 May ko Model Town Park mein kiya tha. Sirf tumhein dikhegi. Aur haan, cake abhi bhi baaqi hai."],
-  "p-end": ["Kahani yahan khatam nahi hoti, bas ek page palatta hai.", "Shukriya, Mahrukh, ek dost banne ke liye.", "Janamdin mubarak. Hamesha muskurati raho."],
+  "p-end": ["Kahani yahan khatam nahi hoti, bas ek page palatta hai.", "Shukriya, Mahrukh, ek dost banne ke liye.", "Salgirah mubarak. Hamesha muskurati raho."],
 };
 // Avatar pose per line (idle, wave, point, cheer, heart, hold, clap, shrug, think). Missing = point, idle
 const POSES = {

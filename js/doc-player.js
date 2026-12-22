@@ -118,7 +118,7 @@
     },
   ];
 
-  const VOICE_SRC = "assets/voice/doc-who-is-mahrukh.mp3?v=3";
+  const VOICE_SRC = "assets/voice/doc-who-is-mahrukh.mp3?v=4";
   const BED_SRC = "assets/music/background.mp3";
   const BED_VOL = 0.42;
 
