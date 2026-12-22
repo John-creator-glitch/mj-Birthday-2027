@@ -576,7 +576,48 @@
   } });
   sc.push({ name: "One Last Chapter", async run() {
     chip("One Last Chapter");
+    const cardOv = $("card");
     const el = $("cardp");
+    cardOv.classList.add("fw-fullscreen");
+    // Full-screen cinematic looping memory slideshow across the entire viewport
+    const fwPics = [
+      "assets/images/timeline/2022-umt.jpg",
+      "assets/images/timeline/2023-first-birthday.jpg",
+      "assets/images/timeline/2024-second-birthday.jpg",
+      "assets/images/timeline/2025-cake.jpg",
+      "assets/images/timeline/2026-emporium.jpg",
+      "assets/images/photos/photo-01.jpg",
+      "assets/images/photos/photo-02.jpg",
+      "assets/images/photos/photo-06.jpg",
+      "assets/images/photos/photo-07.jpg",
+      "assets/images/photos/photo-09.jpg",
+      "assets/images/funland/funland-01.jpg",
+      "assets/images/more/outing-01.jpg",
+      "assets/images/more/outing-04.jpg",
+    ];
+    let fwStage = cardOv.querySelector(".fw-screen-bg");
+    if (!fwStage) {
+      fwStage = document.createElement("div");
+      fwStage.className = "fw-screen-bg";
+      fwStage.setAttribute("aria-hidden", "true");
+      fwStage.innerHTML =
+        fwPics.map((src, i) => `<img src="${src}" alt="" class="fw-screen-img${i === 0 ? " active" : ""}">`).join("") +
+        `<div class="fw-screen-vignette"></div>`;
+      cardOv.insertBefore(fwStage, cardOv.firstChild);
+    }
+    const fwImgs = Array.from(fwStage.querySelectorAll(".fw-screen-img"));
+    let fwSlideIdx = 0;
+    const fwSlideTimer = setInterval(() => {
+      if (!fwImgs.length) return;
+      fwImgs[fwSlideIdx].classList.remove("active");
+      fwSlideIdx = (fwSlideIdx + 1) % fwImgs.length;
+      fwImgs[fwSlideIdx].classList.add("active");
+    }, 3800);
+    const cleanupFwBackdrop = () => {
+      clearInterval(fwSlideTimer);
+      cardOv.classList.remove("fw-fullscreen");
+      if (fwStage && fwStage.parentNode) fwStage.parentNode.removeChild(fwStage);
+    };
     el.className = "panel farewell-panel";
     el.innerHTML =
       `<div class="fw-sky" aria-hidden="true">🌙 ✦</div>` +
@@ -595,23 +636,13 @@
       S.pend.push({ tok: S.tok, sub: S.sub, res: () => done(false), rej });
     });
     if (!wantsOpen) {
+      cleanupFwBackdrop();
       ovHide("card");
       big("HAPPY BIRTHDAY<br><em>MAHRUKH</em>", "Always wishing you peace and happiness. — Nadab");
       return;
     }
     el.className = "panel farewell-panel fw-reading";
-    const fwPics = [
-      "assets/images/timeline/2022-umt.jpg",
-      "assets/images/timeline/2023-first-birthday.jpg",
-      "assets/images/timeline/2024-second-birthday.jpg",
-      "assets/images/timeline/2025-cake.jpg",
-      "assets/images/timeline/2026-emporium.jpg",
-      "assets/images/photos/photo-01.jpg",
-      "assets/images/photos/photo-02.jpg",
-    ];
     el.innerHTML =
-      `<div class="fw-mem-bg" aria-hidden="true">${fwPics.map((src, i) => `<img src="${src}" alt="" class="fw-mem-img${i === 0 ? " active" : ""}">`).join("")}</div>` +
-      `<div class="fw-mem-scrim" aria-hidden="true"></div>` +
       `<div class="fw-content">` +
       `<div class="fw-sky" aria-hidden="true">✦ 🌙 ✦</div>` +
       `<div class="sub">2027 · A Peaceful Goodbye</div>` +
@@ -624,7 +655,7 @@
       `<p>Ab shayad tumhari zindagi mein naye log aur naye raaste hain aur main poori izzat aur khamoshi ke saath tumhari khushi ki dua karte hue peeche hat raha hoon.</p>` +
       `<p>Na koi shikwa hai na koi narazgi bas dil se yahi dua hai ke aane wala saal 2027 aur aage ki poori zindagi tumhare liye sukoon aur be-shumar khushiyan le kar aaye.</p>` +
       `<p>Kuch yaadein hamesha khoobsurat rehti hain chahe raaste badal hi kyun na jayein.</p>` +
-      `<p class="fw-sign">Salgirah peshgi mubarak ho Mahrukh.<br>Apna bohat khayal rakhna.<br>— Nadab<br><em>Khuda Hafiz.</em></p>` +
+      `<p class="fw-sign">Salgirah peshgi mubarak ho Mahrukh · Apna bohat khayal rakhna<br>— Nadab · <em>Khuda Hafiz.</em></p>` +
       `</div>` +
       `<div class="fw-audio-row">` +
       `<button class="main" id="fwListen">Listen to the Farewell Voice</button>` +
@@ -632,24 +663,16 @@
       `</div>` +
       `<p class="fw-coda">Some memories deserve a beautiful place even when the journey ends.</p>` +
       `</div>`;
-    const fwImgs = Array.from(el.querySelectorAll(".fw-mem-img"));
-    let fwSlideIdx = 0;
-    const fwSlideTimer = setInterval(() => {
-      if (!fwImgs.length) return;
-      fwImgs[fwSlideIdx].classList.remove("active");
-      fwSlideIdx = (fwSlideIdx + 1) % fwImgs.length;
-      fwImgs[fwSlideIdx].classList.add("active");
-    }, 4200);
     let fwAudio = null;
     const stopFw = () => {
-      clearInterval(fwSlideTimer);
+      cleanupFwBackdrop();
       if (fwAudio) { try { fwAudio.pause(); } catch (_) {} if (curVoice === fwAudio) curVoice = null; fwAudio = null; }
       if (!S.muted) fadeMusic(.32, 600);
     };
     const playFw = () => {
       if (S.muted) return;
       if (!fwAudio) {
-        fwAudio = new Audio("assets/voice/one-last-chapter.mp3?v=2");
+        fwAudio = new Audio("assets/voice/one-last-chapter.mp3?v=3");
         fwAudio.preload = "auto";
         attachVoiceEQ("one-last-chapter", fwAudio);
         ensureVoiceBus();

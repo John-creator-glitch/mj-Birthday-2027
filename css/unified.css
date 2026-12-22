@@ -666,33 +666,22 @@ body.garden-active #gardenTabs {
   .doc-sub { font-size: 13px; padding: 5px 10px; }
 }
 
-/* One Last Chapter — Peaceful, Dignified Farewell */
-.panel.farewell-panel {
-  position: relative;
-  overflow: hidden;
-  max-width: 580px;
-  padding: clamp(24px, 4vw, 38px);
-  text-align: center;
-  background:
-    radial-gradient(ellipse 75% 45% at 50% 0%, rgba(233, 211, 160, 0.14), transparent 68%),
-    linear-gradient(175deg, rgba(16, 16, 36, 0.97) 0%, rgba(8, 9, 20, 0.99) 100%);
-  border: 1px solid rgba(233, 211, 160, 0.52);
-  box-shadow:
-    0 0 0 1px rgba(255, 244, 214, 0.08) inset,
-    0 28px 90px rgba(0, 0, 0, 0.85),
-    0 0 70px rgba(233, 211, 160, 0.14);
+/* One Last Chapter — Full-Screen Centered Cinematic Farewell Theater */
+#card.fw-fullscreen {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: clamp(14px, 3vw, 28px) !important;
+  background: #070612 !important;
 }
-.fw-mem-bg,
-.fw-mem-scrim {
-  position: absolute;
+.fw-screen-bg {
+  position: fixed;
   inset: 0;
-  pointer-events: none;
-}
-.fw-mem-bg {
   z-index: 0;
   overflow: hidden;
+  pointer-events: none;
 }
-.fw-mem-img {
+.fw-screen-img {
   position: absolute;
   inset: -4%;
   width: 108%;
@@ -700,77 +689,99 @@ body.garden-active #gardenTabs {
   object-fit: cover;
   opacity: 0;
   transform: scale(1.0);
-  filter: blur(2px) saturate(0.85) brightness(0.45);
+  filter: blur(2px) saturate(0.95) brightness(0.55);
   transition: opacity 1.8s ease-in-out, transform 6.5s ease-out;
 }
-.fw-mem-img.active {
-  opacity: 0.42;
-  transform: scale(1.08);
+.fw-screen-img.active {
+  opacity: 0.72;
+  transform: scale(1.09);
 }
-.fw-mem-scrim {
-  z-index: 1;
-  background: linear-gradient(180deg, rgba(10, 10, 26, 0.72) 0%, rgba(10, 10, 26, 0.82) 55%, rgba(8, 8, 20, 0.94) 100%);
+.fw-screen-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 62% at 50% 48%, rgba(10, 8, 22, 0.42) 0%, rgba(7, 5, 16, 0.86) 72%, rgba(4, 3, 10, 0.96) 100%);
+}
+.panel.farewell-panel {
+  position: relative;
+  z-index: 2;
+  overflow-y: auto;
+  width: min(640px, 94vw);
+  max-width: 94vw;
+  max-height: 90dvh;
+  margin: 0 auto;
+  padding: clamp(18px, 3vw, 30px) clamp(20px, 3.6vw, 38px);
+  text-align: center;
+  background: linear-gradient(170deg, rgba(16, 13, 34, 0.78) 0%, rgba(9, 8, 20, 0.86) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  backdrop-filter: blur(18px) saturate(1.15);
+  border: 1px solid rgba(233, 211, 160, 0.56);
+  box-shadow:
+    0 0 0 1px rgba(255, 244, 214, 0.10) inset,
+    0 30px 100px rgba(0, 0, 0, 0.82),
+    0 0 70px rgba(233, 211, 160, 0.16);
 }
 .fw-content {
   position: relative;
   z-index: 2;
 }
 .fw-sky {
-  font-size: 28px;
+  font-size: 22px;
   letter-spacing: 0.3em;
   color: #E9D3A0;
-  margin-bottom: 10px;
-  filter: drop-shadow(0 0 16px rgba(233, 211, 160, 0.45));
+  margin-bottom: 6px;
+  filter: drop-shadow(0 0 16px rgba(233, 211, 160, 0.55));
 }
 .panel.farewell-panel .sub {
   letter-spacing: 0.24em;
-  color: rgba(233, 211, 160, 0.88);
+  color: rgba(233, 211, 160, 0.92);
 }
 .panel.farewell-panel h3 {
-  margin: 6px 0 16px;
-  font: 600 clamp(26px, 4.4vw, 36px)/1.1 "Cormorant Garamond", Georgia, serif;
+  margin: 4px 0 12px;
+  font: 600 clamp(26px, 4vw, 38px)/1.08 "Cormorant Garamond", Georgia, serif;
   color: #FFF8E5;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.8);
 }
 .fw-intro {
-  font: 500 clamp(17px, 2vw, 19.5px)/1.65 "Cormorant Garamond", Georgia, serif;
-  color: rgba(243, 237, 247, 0.92);
+  font: 500 clamp(17px, 2vw, 19.5px)/1.6 "Cormorant Garamond", Georgia, serif;
+  color: rgba(243, 237, 247, 0.94);
   margin: 0 0 18px;
 }
 .fw-body {
   text-align: left;
-  max-width: 48ch;
-  margin: 0 auto 18px;
+  max-width: 54ch;
+  margin: 0 auto 14px;
 }
 .fw-body p {
-  font: 500 clamp(16px, 1.8vw, 18.5px)/1.7 "Cormorant Garamond", Georgia, serif;
+  font: 500 clamp(14.5px, 1.55vw, 16.5px)/1.56 "Cormorant Garamond", Georgia, serif;
   color: #F7F1FC;
-  margin: 0 0 12px;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85);
+  margin: 0 0 8px;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
 }
 .fw-body .fw-sal {
   font-style: italic;
-  font-size: clamp(19px, 2.2vw, 22px);
+  font-size: clamp(17.5px, 1.9vw, 20px);
   color: #FFE6AE;
 }
 .fw-body .fw-sign {
-  text-align: right;
+  text-align: center;
   font-style: italic;
   color: #E9D3A0;
-  margin-top: 16px;
-  line-height: 1.6;
+  margin-top: 12px;
+  line-height: 1.5;
 }
 .fw-audio-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
-  margin-top: 8px;
+  margin-top: 6px;
 }
 .fw-coda {
-  margin: 16px 0 0;
-  font: italic 500 14px/1.4 "Cormorant Garamond", Georgia, serif;
+  margin: 12px 0 0;
+  font: italic 500 13px/1.35 "Cormorant Garamond", Georgia, serif;
   letter-spacing: 0.04em;
-  color: rgba(223, 205, 239, 0.72);
+  color: rgba(223, 205, 239, 0.78);
 }
 
 /* Nostalgic Memory Wish Jar card */
