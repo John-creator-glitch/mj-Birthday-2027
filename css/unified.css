@@ -676,7 +676,7 @@ body.garden-active #gardenTabs {
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  padding: clamp(20px, 4vh, 38px) clamp(16px, 4vw, 44px) clamp(20px, 4vh, 34px);
+  padding: clamp(18px, 3vh, 32px) clamp(16px, 4vw, 44px) clamp(22px, 3.6vh, 36px);
   overflow: hidden;
   animation: fwFadeIn 0.8s ease both;
 }
@@ -708,15 +708,16 @@ body.garden-active #gardenTabs {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  padding: clamp(72px, 11vh, 108px) clamp(14px, 4vw, 60px) clamp(160px, 23vh, 210px);
+  object-fit: cover;
+  object-position: center 26%;
+  padding: 0;
   box-sizing: border-box;
-  filter: drop-shadow(0 24px 60px rgba(0, 0, 0, 0.72));
-  animation: fwZoom 10s ease-out forwards;
+  filter: saturate(0.95) brightness(0.68);
+  animation: fwZoom 12s ease-out forwards;
 }
 @keyframes fwZoom {
-  from { transform: scale(0.98); }
-  to { transform: scale(1.045); }
+  from { transform: scale(1.01); }
+  to { transform: scale(1.10); }
 }
 .fw-cinema-vignette {
   position: absolute;

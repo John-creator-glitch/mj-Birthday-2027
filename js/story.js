@@ -687,6 +687,38 @@
       if (th && th.parentNode) th.parentNode.removeChild(th);
       if (!S.muted && music) { music.volume = .32; if (music.paused) music.play().catch(() => {}); }
     }
+    // Poetic final scene: Mahrukh stays in her kingdom while Nadab waves goodbye and drifts away into the stars
+    bigOff();
+    scaleAvatars(1.0);
+    place(mah, 0, gyHome(0, 3.9), 3.9, 0.25, "idle");
+    place(nad, -2.0, gyHome(-2.0, 3.9), 3.9, 0.35, "wave");
+    mah.root.vis = true;
+    nad.root.vis = true;
+    setCam([0, 3.2, 13.5], [0, 1.6, 3.6], .62);
+    await wait(1600);
+    // Nadab turns, waves farewell, and gently fades upward/backward into the golden stars
+    nad.yawT = Math.PI;
+    nad.anim = "wave";
+    const durBye = 5200, tBye = S.ST;
+    const nStart = nad.root.p.slice();
+    const nBaseScale = avatarBaseScale[0].slice();
+    sparks(nStart[0], nStart[1] + 1.2, nStart[2], 24, { r: .8, h: 1.2, col: "#E9D3A0", life: 2.6 });
+    const byeDone = reg({ at: S.ST + durBye });
+    const byeTick = setInterval(() => {
+      const k = clamp((S.ST - tBye) / durBye, 0, 1);
+      const e = k * k * (3 - 2 * k);
+      nad.root.p = [nStart[0] - e * 4.5, nStart[1] + e * 6.5, nStart[2] - e * 14];
+      const scf = Math.max(0.01, 1 - e * 0.96);
+      nad.root.s = nBaseScale.map((v) => v * scf);
+      if (Math.random() < 0.35) sparks(nad.root.p[0], nad.root.p[1] + 0.8, nad.root.p[2], 2, { r: .3, h: .4, col: "#FFF4D6", life: 1.5 });
+      if (k >= 1) clearInterval(byeTick);
+    }, 30);
+    const camBye = flyTo([0, 4.4, 15.2], [0, 1.9, 3.6], durBye);
+    try { await Promise.all([byeDone, camBye]); } finally { clearInterval(byeTick); }
+    nad.root.vis = false;
+    nad.root.s = nBaseScale.slice();
+    mah.yawT = 0;
+    mah.anim = "wave";
     big("HAPPY BIRTHDAY<br><em>MAHRUKH</em>", "Some memories deserve a beautiful place. — Nadab");
   } });
 
