@@ -576,138 +576,116 @@
   } });
   sc.push({ name: "One Last Chapter", async run() {
     chip("One Last Chapter");
-    const cardOv = $("card");
-    const el = $("cardp");
-    cardOv.classList.add("fw-fullscreen");
-    // Full-screen cinematic looping memory slideshow across the entire viewport
-    const fwPics = [
-      "assets/images/timeline/2022-umt.jpg",
-      "assets/images/timeline/2023-first-birthday.jpg",
-      "assets/images/timeline/2024-second-birthday.jpg",
-      "assets/images/timeline/2025-cake.jpg",
-      "assets/images/timeline/2026-emporium.jpg",
-      "assets/images/photos/photo-01.jpg",
-      "assets/images/photos/photo-02.jpg",
-      "assets/images/photos/photo-06.jpg",
-      "assets/images/photos/photo-07.jpg",
-      "assets/images/photos/photo-09.jpg",
-      "assets/images/funland/funland-01.jpg",
-      "assets/images/more/outing-01.jpg",
-      "assets/images/more/outing-04.jpg",
+    const fwBeats = [
+      { at: 0.00, end: 0.14, img: "assets/images/timeline/2022-umt.jpg", cap: "Mahrukh, maine kabhi nahi socha tha ke ye sab mujhe aaj hi tumhein bhejna padega." },
+      { at: 0.14, end: 0.30, img: "assets/images/timeline/2023-first-birthday.jpg", cap: "Mera dil tha ke 9 January ko hum mil kar 2027 ka ye din celebrate karte aur isey yaadgar banate, lekin shayad zindagi ko kuch aur hi manzoor tha." },
+      { at: 0.30, end: 0.45, img: "assets/images/timeline/2024-second-birthday.jpg", cap: "Jo kuch bhi maine tumhare liye banaya aur jo kuch bhi humne saath jiya woh sab bilkul dil se tha aur hamesha rahega." },
+      { at: 0.45, end: 0.62, img: "assets/images/timeline/2025-cake.jpg", cap: "Ab shayad tumhari zindagi mein naye log aur naye raaste hain aur main poori izzat aur khamoshi ke saath tumhari khushi ki dua karte hue peeche hat raha hoon." },
+      { at: 0.62, end: 0.78, img: "assets/images/timeline/2026-emporium.jpg", cap: "Na koi shikwa hai na koi narazgi bas dil se yahi dua hai ke aane wala saal 2027 aur aage ki poori zindagi tumhare liye sukoon aur be-shumar khushiyan le kar aaye." },
+      { at: 0.78, end: 0.90, img: "assets/images/photos/photo-01.jpg", cap: "Kuch yaadein hamesha khoobsurat rehti hain chahe raaste badal hi kyun na jayein." },
+      { at: 0.90, end: 1.01, img: "assets/images/photos/photo-02.jpg", cap: "Salgirah peshgi mubarak ho Mahrukh. Apna bohat khayal rakhna. — Nadab · Khuda Hafiz." },
     ];
-    let fwStage = cardOv.querySelector(".fw-screen-bg");
-    if (!fwStage) {
-      fwStage = document.createElement("div");
-      fwStage.className = "fw-screen-bg";
-      fwStage.setAttribute("aria-hidden", "true");
-      fwStage.innerHTML =
-        fwPics.map((src, i) => `<img src="${src}" alt="" class="fw-screen-img${i === 0 ? " active" : ""}">`).join("") +
-        `<div class="fw-screen-vignette"></div>`;
-      cardOv.insertBefore(fwStage, cardOv.firstChild);
-    }
-    const fwImgs = Array.from(fwStage.querySelectorAll(".fw-screen-img"));
-    let fwSlideIdx = 0;
-    const fwSlideTimer = setInterval(() => {
-      if (!fwImgs.length) return;
-      fwImgs[fwSlideIdx].classList.remove("active");
-      fwSlideIdx = (fwSlideIdx + 1) % fwImgs.length;
-      fwImgs[fwSlideIdx].classList.add("active");
-    }, 3800);
-    const cleanupFwBackdrop = () => {
-      clearInterval(fwSlideTimer);
-      cardOv.classList.remove("fw-fullscreen");
-      if (fwStage && fwStage.parentNode) fwStage.parentNode.removeChild(fwStage);
-    };
-    el.className = "panel farewell-panel";
-    el.innerHTML =
-      `<div class="fw-sky" aria-hidden="true">🌙 ✦</div>` +
-      `<div class="sub">Optional · After the celebration</div>` +
-      `<h3>One Last Chapter</h3>` +
-      `<p class="fw-intro">Mahrukh, birthday celebration yahin mukammal hota hai. Agar tumhara dil chahe to aakhri page par kuch lafz aur ek aakhri dua intezaar kar rahi hai.</p>` +
-      `<div class="btns">` +
-      `<button class="main" id="fwOpen">Read One Last Chapter</button>` +
-      `<button id="fwClose">Stay in the Stars</button>` +
+    let th = document.getElementById("fwTheater");
+    if (th) th.remove();
+    th = document.createElement("div");
+    th.id = "fwTheater";
+    th.setAttribute("role", "dialog");
+    th.setAttribute("aria-modal", "true");
+    th.setAttribute("aria-label", "One Last Chapter farewell cinema");
+    th.innerHTML =
+      `<div class="fw-cinema-stage" aria-hidden="true"></div>` +
+      `<div class="fw-cinema-vignette" aria-hidden="true"></div>` +
+      `<div class="fw-cinema-top">` +
+      `<div class="fw-cinema-k">✦ 2027 · ONE LAST CHAPTER ✦</div>` +
+      `<h2 class="fw-cinema-title">For Mahrukh</h2>` +
+      `</div>` +
+      `<div class="fw-cinema-bottom">` +
+      `<p class="fw-cinema-cap" id="fwCap">${fwBeats[0].cap}</p>` +
+      `<div class="fw-cinema-prog"><div class="fw-cinema-prog-fill" id="fwProg"></div></div>` +
+      `<div class="fw-cinema-btns">` +
+      `<button class="main" id="fwPlay">Pause</button>` +
+      `<button id="fwClose">Close Gently</button>` +
+      `</div>` +
+      `<p class="fw-cinema-coda">Some memories deserve a beautiful place even when the journey ends.</p>` +
       `</div>`;
-    ovShow("card");
-    const wantsOpen = await new Promise((res, rej) => {
-      const done = (v) => { $("fwOpen").onclick = null; $("fwClose").onclick = null; res(v); };
-      $("fwOpen").onclick = () => done(true);
-      $("fwClose").onclick = () => done(false);
-      S.pend.push({ tok: S.tok, sub: S.sub, res: () => done(false), rej });
+    document.body.appendChild(th);
+
+    const stage = th.querySelector(".fw-cinema-stage");
+    const capEl = th.querySelector("#fwCap");
+    const progEl = th.querySelector("#fwProg");
+    const playBtn = th.querySelector("#fwPlay");
+    let curBeat = -1, raf = 0;
+
+    function showFwBeat(i) {
+      if (i === curBeat || !fwBeats[i]) return;
+      curBeat = i;
+      const b = fwBeats[i];
+      capEl.classList.remove("in");
+      void capEl.offsetWidth;
+      capEl.textContent = b.cap;
+      capEl.classList.add("in");
+      const layer = document.createElement("div");
+      layer.className = "fw-clayer";
+      layer.innerHTML =
+        `<img class="fw-cbg" src="${b.img}" alt="" aria-hidden="true">` +
+        `<img class="fw-cfg" src="${b.img}" alt="">`;
+      const olds = Array.from(stage.querySelectorAll(".fw-clayer"));
+      stage.appendChild(layer);
+      requestAnimationFrame(() => layer.classList.add("in"));
+      olds.forEach((o) => { o.classList.remove("in"); setTimeout(() => o.remove(), 1400); });
+    }
+
+    stopVoice();
+    if (music && !music.paused) music.pause();
+    const fwAudio = new Audio("assets/voice/one-last-chapter.mp3?v=4");
+    fwAudio.preload = "auto";
+    attachVoiceEQ("one-last-chapter-v4", fwAudio);
+    ensureVoiceBus();
+    const fwBed = new Audio(MUSIC);
+    fwBed.loop = true;
+    fwBed.volume = S.muted ? 0 : 0.16;
+
+    function tick() {
+      const dur = isFinite(fwAudio.duration) && fwAudio.duration > 0 ? fwAudio.duration : 56;
+      const frac = clamp((fwAudio.currentTime || 0) / dur, 0, 1);
+      progEl.style.width = `${frac * 100}%`;
+      let idx = fwBeats.findIndex((b) => frac >= b.at && frac < b.end);
+      if (idx < 0) idx = fwBeats.length - 1;
+      showFwBeat(idx);
+      if (!fwAudio.paused && !fwAudio.ended) raf = requestAnimationFrame(tick);
+    }
+
+    showFwBeat(0);
+    fwAudio.addEventListener("ended", () => {
+      progEl.style.width = "100%";
+      showFwBeat(fwBeats.length - 1);
+      playBtn.textContent = "Replay";
     });
-    if (!wantsOpen) {
-      cleanupFwBackdrop();
-      ovHide("card");
-      big("HAPPY BIRTHDAY<br><em>MAHRUKH</em>", "Always wishing you peace and happiness. — Nadab");
-      return;
+    playBtn.onclick = () => {
+      if (fwAudio.ended) { fwAudio.currentTime = 0; curBeat = -1; }
+      if (fwAudio.paused) {
+        fwAudio.play().then(() => { fwBed.play().catch(() => {}); playBtn.textContent = "Pause"; raf = requestAnimationFrame(tick); }).catch(() => {});
+      } else {
+        fwAudio.pause(); fwBed.pause(); playBtn.textContent = "Resume"; cancelAnimationFrame(raf);
+      }
+    };
+    if (!S.muted) {
+      fwAudio.play().then(() => { fwBed.play().catch(() => {}); raf = requestAnimationFrame(tick); }).catch(() => { playBtn.textContent = "Play Farewell"; });
+    } else {
+      playBtn.textContent = "Play Farewell";
     }
-    el.className = "panel farewell-panel fw-reading";
-    el.innerHTML =
-      `<div class="fw-content">` +
-      `<div class="fw-sky" aria-hidden="true">✦ 🌙 ✦</div>` +
-      `<div class="sub">2027 · A Peaceful Goodbye</div>` +
-      `<h3>One Last Chapter</h3>` +
-      `<div class="fw-body">` +
-      `<p class="fw-sal">Mahrukh,</p>` +
-      `<p>Maine kabhi nahi socha tha ke ye sab mujhe aaj hi tumhein bhejna padega.</p>` +
-      `<p>Mera dil tha ke 9 January ko hum saath ja kar tumhari pasand ka gift lete aur 2027 ka ye din muskurate hue manate lekin shayad zindagi ko kuch aur hi manzoor tha.</p>` +
-      `<p>Jo kuch bhi maine tumhare liye banaya aur jo kuch bhi humne saath jiya woh sab bilkul dil se tha aur hamesha rahega.</p>` +
-      `<p>Ab shayad tumhari zindagi mein naye log aur naye raaste hain aur main poori izzat aur khamoshi ke saath tumhari khushi ki dua karte hue peeche hat raha hoon.</p>` +
-      `<p>Na koi shikwa hai na koi narazgi bas dil se yahi dua hai ke aane wala saal 2027 aur aage ki poori zindagi tumhare liye sukoon aur be-shumar khushiyan le kar aaye.</p>` +
-      `<p>Kuch yaadein hamesha khoobsurat rehti hain chahe raaste badal hi kyun na jayein.</p>` +
-      `<p class="fw-sign">Salgirah peshgi mubarak ho Mahrukh · Apna bohat khayal rakhna<br>— Nadab · <em>Khuda Hafiz.</em></p>` +
-      `</div>` +
-      `<div class="fw-audio-row">` +
-      `<button class="main" id="fwListen">Listen to the Farewell Voice</button>` +
-      `<button id="fwDone">Close Gently</button>` +
-      `</div>` +
-      `<p class="fw-coda">Some memories deserve a beautiful place even when the journey ends.</p>` +
-      `</div>`;
-    let fwAudio = null;
-    const stopFw = () => {
-      cleanupFwBackdrop();
-      if (fwAudio) { try { fwAudio.pause(); } catch (_) {} if (curVoice === fwAudio) curVoice = null; fwAudio = null; }
-      if (!S.muted) fadeMusic(.32, 600);
-    };
-    const playFw = () => {
-      if (S.muted) return;
-      if (!fwAudio) {
-        fwAudio = new Audio("assets/voice/one-last-chapter.mp3?v=3");
-        fwAudio.preload = "auto";
-        attachVoiceEQ("one-last-chapter", fwAudio);
-        ensureVoiceBus();
-        fwAudio.onended = () => {
-          if (curVoice === fwAudio) curVoice = null;
-          if (!S.muted) fadeMusic(.32, 700);
-          const btn = $("fwListen");
-          if (btn) btn.textContent = "Replay Farewell Voice";
-        };
-      }
-      if (!fwAudio.paused) {
-        fwAudio.pause();
-        const btn = $("fwListen");
-        if (btn) btn.textContent = "Resume Farewell Voice";
-        return;
-      }
-      stopVoice();
-      curVoice = fwAudio;
-      fadeMusic(.09, 500);
-      fwAudio.play().then(() => {
-        const btn = $("fwListen");
-        if (btn) btn.textContent = "Pause Farewell Voice";
-      }).catch(() => {});
-    };
-    $("fwListen").onclick = playFw;
-    // Start calm farewell narration automatically once opened
-    if (!S.muted) playFw();
+
     try {
       await new Promise((res, rej) => {
-        $("fwDone").onclick = () => res();
+        th.querySelector("#fwClose").onclick = () => res();
         S.pend.push({ tok: S.tok, sub: S.sub, res, rej });
       });
     } finally {
-      stopFw();
-      ovHide("card");
+      cancelAnimationFrame(raf);
+      try { fwAudio.pause(); } catch (_) {}
+      try { fwBed.pause(); } catch (_) {}
+      if (th && th.parentNode) th.parentNode.removeChild(th);
+      if (!S.muted && music) { music.volume = .32; if (music.paused) music.play().catch(() => {}); }
     }
     big("HAPPY BIRTHDAY<br><em>MAHRUKH</em>", "Some memories deserve a beautiful place. — Nadab");
   } });

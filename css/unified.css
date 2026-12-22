@@ -666,122 +666,129 @@ body.garden-active #gardenTabs {
   .doc-sub { font-size: 13px; padding: 5px 10px; }
 }
 
-/* One Last Chapter — Full-Screen Centered Cinematic Farewell Theater */
-#card.fw-fullscreen {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  padding: clamp(14px, 3vw, 28px) !important;
-  background: #070612 !important;
-}
-.fw-screen-bg {
+/* Full-Screen Caption-Driven Farewell Cinema Theater (#fwTheater) */
+#fwTheater {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: 130;
+  background: #060510;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(20px, 4vh, 38px) clamp(16px, 4vw, 44px) clamp(20px, 4vh, 34px);
   overflow: hidden;
-  pointer-events: none;
+  animation: fwFadeIn 0.8s ease both;
 }
-.fw-screen-img {
-  position: absolute;
-  inset: -4%;
-  width: 108%;
-  height: 108%;
-  object-fit: cover;
-  opacity: 0;
-  transform: scale(1.0);
-  filter: blur(2px) saturate(0.95) brightness(0.55);
-  transition: opacity 1.8s ease-in-out, transform 6.5s ease-out;
-}
-.fw-screen-img.active {
-  opacity: 0.72;
-  transform: scale(1.09);
-}
-.fw-screen-vignette {
+@keyframes fwFadeIn { from { opacity: 0; } to { opacity: 1; } }
+.fw-cinema-stage {
   position: absolute;
   inset: 0;
+  z-index: 0;
+}
+.fw-clayer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+.fw-clayer.in { opacity: 1; }
+.fw-cbg {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  object-fit: cover;
+  filter: blur(32px) brightness(0.32) saturate(1.15);
+  transform: scale(1.06);
+}
+.fw-cfg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: clamp(72px, 11vh, 108px) clamp(14px, 4vw, 60px) clamp(160px, 23vh, 210px);
+  box-sizing: border-box;
+  filter: drop-shadow(0 24px 60px rgba(0, 0, 0, 0.72));
+  animation: fwZoom 10s ease-out forwards;
+}
+@keyframes fwZoom {
+  from { transform: scale(0.98); }
+  to { transform: scale(1.045); }
+}
+.fw-cinema-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
   background:
-    radial-gradient(ellipse 68% 62% at 50% 48%, rgba(10, 8, 22, 0.42) 0%, rgba(7, 5, 16, 0.86) 72%, rgba(4, 3, 10, 0.96) 100%);
+    radial-gradient(ellipse 70% 55% at 50% 44%, transparent 32%, rgba(5, 4, 14, 0.78) 100%),
+    linear-gradient(180deg, rgba(6, 5, 16, 0.80) 0%, transparent 24%, transparent 56%, rgba(5, 4, 14, 0.96) 100%);
 }
-.panel.farewell-panel {
+.fw-cinema-top,
+.fw-cinema-bottom {
   position: relative;
   z-index: 2;
-  overflow-y: auto;
-  width: min(640px, 94vw);
-  max-width: 94vw;
-  max-height: 90dvh;
-  margin: 0 auto;
-  padding: clamp(18px, 3vw, 30px) clamp(20px, 3.6vw, 38px);
   text-align: center;
-  background: linear-gradient(170deg, rgba(16, 13, 34, 0.78) 0%, rgba(9, 8, 20, 0.86) 100%);
-  -webkit-backdrop-filter: blur(18px) saturate(1.15);
-  backdrop-filter: blur(18px) saturate(1.15);
-  border: 1px solid rgba(233, 211, 160, 0.56);
-  box-shadow:
-    0 0 0 1px rgba(255, 244, 214, 0.10) inset,
-    0 30px 100px rgba(0, 0, 0, 0.82),
-    0 0 70px rgba(233, 211, 160, 0.16);
+  width: min(820px, 94vw);
 }
-.fw-content {
-  position: relative;
-  z-index: 2;
-}
-.fw-sky {
-  font-size: 22px;
-  letter-spacing: 0.3em;
+.fw-cinema-k {
+  font: 700 clamp(10px, 1.05vw, 12px)/1.2 "Instrument Sans", system-ui, sans-serif;
+  letter-spacing: 0.34em;
   color: #E9D3A0;
-  margin-bottom: 6px;
-  filter: drop-shadow(0 0 16px rgba(233, 211, 160, 0.55));
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
 }
-.panel.farewell-panel .sub {
-  letter-spacing: 0.24em;
-  color: rgba(233, 211, 160, 0.92);
-}
-.panel.farewell-panel h3 {
-  margin: 4px 0 12px;
-  font: 600 clamp(26px, 4vw, 38px)/1.08 "Cormorant Garamond", Georgia, serif;
+.fw-cinema-title {
+  margin: 6px 0 0;
+  font: 600 clamp(28px, 4.5vw, 48px)/1.05 "Cormorant Garamond", Georgia, serif;
   color: #FFF8E5;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.8);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.95), 0 0 32px rgba(233, 211, 160, 0.28);
 }
-.fw-intro {
-  font: 500 clamp(17px, 2vw, 19.5px)/1.6 "Cormorant Garamond", Georgia, serif;
-  color: rgba(243, 237, 247, 0.94);
-  margin: 0 0 18px;
+.fw-cinema-cap {
+  margin: 0 auto 16px;
+  max-width: 60ch;
+  padding: 12px 22px;
+  border-radius: 14px;
+  background: rgba(10, 8, 24, 0.68);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(233, 211, 160, 0.28);
+  font: 500 clamp(17px, 2.2vw, 23px)/1.45 "Cormorant Garamond", Georgia, serif;
+  color: #FFF9EE;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
 }
-.fw-body {
-  text-align: left;
-  max-width: 54ch;
-  margin: 0 auto 14px;
+.fw-cinema-cap.in {
+  opacity: 1;
+  transform: translateY(0);
 }
-.fw-body p {
-  font: 500 clamp(14.5px, 1.55vw, 16.5px)/1.56 "Cormorant Garamond", Georgia, serif;
-  color: #F7F1FC;
-  margin: 0 0 8px;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
+.fw-cinema-prog {
+  width: min(560px, 86vw);
+  height: 4px;
+  margin: 0 auto 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
 }
-.fw-body .fw-sal {
-  font-style: italic;
-  font-size: clamp(17.5px, 1.9vw, 20px);
-  color: #FFE6AE;
+.fw-cinema-prog-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #E9D3A0, #F3C9D6);
 }
-.fw-body .fw-sign {
-  text-align: center;
-  font-style: italic;
-  color: #E9D3A0;
-  margin-top: 12px;
-  line-height: 1.5;
-}
-.fw-audio-row {
+.fw-cinema-btns {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
-  margin-top: 6px;
+  gap: 12px;
+  flex-wrap: wrap;
 }
-.fw-coda {
+.fw-cinema-coda {
   margin: 12px 0 0;
-  font: italic 500 13px/1.35 "Cormorant Garamond", Georgia, serif;
-  letter-spacing: 0.04em;
-  color: rgba(223, 205, 239, 0.78);
+  font: italic 500 13.5px/1.3 "Cormorant Garamond", Georgia, serif;
+  color: rgba(223, 205, 239, 0.72);
 }
 
 /* Nostalgic Memory Wish Jar card */
